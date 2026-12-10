@@ -30,31 +30,42 @@ function Header({ currentPage, pages }: HeaderProps) {
         className={menuOpen ? 'main-nav is-open' : 'main-nav'}
         aria-label="Main navigation"
       >
-        <p className="nav-signature">{'{seriously.creative}'}</p>
+        <p className="nav-signature">
+          <span className="header-glitch-text" data-text="{seriously.creative}">
+            {'{seriously.creative}'}
+          </span>
+        </p>
         {pages.map((page) => (
           <a
             key={page.id}
             href={getRouteHref(page.id === 'home' ? '/' : `/${page.id}/`)}
             className={currentPage === page.id ? 'nav-link active' : 'nav-link'}
+            aria-label={page.label}
             aria-current={currentPage === page.id ? 'page' : undefined}
             onClick={() => setMenuOpen(false)}
           >
-            {page.label}
+            <span className="nav-link-label header-glitch-text" data-text={page.label}>
+              {page.label}
+            </span>
           </a>
         ))}
       </nav>
-      <a className="header-availability" href={getRouteHref('/contact/')}>
+      <a
+        className="header-availability"
+        href={getRouteHref('/contact/')}
+        aria-label="Open for creative projects"
+      >
         <span className="availability-dot" />
         <GlitchSlogan
           className="header-slogan"
-            messages={[
-              'Open for creative projects',
-              'Good ideas welcome',
-              'Ready for the next interesting thing',
-              'Taking on thoughtful briefs',
-              'Available for the right challenge',
-              'Let’s make something useful',
-            ]}
+          messages={[
+          'Open for creative projects',
+          'Good ideas welcome',
+          'Ready for the next interesting thing',
+          'Taking on thoughtful briefs',
+          'Available for the right challenge',
+          'Let’s make something useful',
+          ]}
         />
       </a>
       <button

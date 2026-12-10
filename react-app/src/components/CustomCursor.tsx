@@ -2,18 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 
 const TAIL_LENGTH = 5;
 
-type CustomCursorProps = {
-  darkMode: boolean;
-};
-
-function CustomCursor({ darkMode }: CustomCursorProps) {
+function CustomCursor() {
   const cursorRef = useRef<HTMLSpanElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const tailRefs = useRef<Array<HTMLSpanElement | null>>([]);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (
+      !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return;
 
     document.body.classList.add('has-custom-cursor');
 
@@ -25,7 +24,7 @@ function CustomCursor({ darkMode }: CustomCursorProps) {
 
     function animateTail() {
       if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate3d(${pointerX - 18}px, ${pointerY - 18}px, 0)`;
+        cursorRef.current.style.transform = `translate3d(${pointerX - 14}px, ${pointerY - 14}px, 0)`;
       }
 
       let remainingDistance = 0;
@@ -115,7 +114,7 @@ function CustomCursor({ darkMode }: CustomCursorProps) {
 
   return (
     <span
-      className={`custom-cursor${darkMode ? ' theme-dark' : ''}${isVisible ? ' is-visible' : ''}`}
+      className={`custom-cursor${isVisible ? ' is-visible' : ''}`}
       aria-hidden="true"
     >
       {Array.from({ length: TAIL_LENGTH }, (_, index) => (

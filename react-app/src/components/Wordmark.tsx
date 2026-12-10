@@ -38,6 +38,7 @@ function Wordmark({ href, className = '' }: WordmarkProps) {
         className={`wordmark ${className}`.trim()}
         href={href}
         aria-label="Sisonke Miya home"
+        data-text="sm."
         title="There may be a tiny secret here"
         onClick={handleClick}
       >
