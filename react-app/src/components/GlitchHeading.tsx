@@ -12,8 +12,8 @@ import {
 
 type HeadingContextValue = {
   registerHeading: (id: string) => () => void;
-  replacements: Record<string, string>;
   activeHeadingId: string | null;
+  activeGlitchText: string;
 };
 
 const HeadingGlitchContext = createContext<HeadingContextValue | null>(null);
@@ -27,6 +27,14 @@ const alternateSlogans = [
   'More feeling, fewer defaults.',
   'Make the useful unforgettable.',
   'Creative, with side quests.',
+  'Make every detail count.',
+  'Big ideas. Clear execution.',
+  'Less noise. More meaning.',
+  'Built to work. Made to matter.',
+  'Give good ideas a good shape.',
+  'Curiosity, made visible.',
+  'Clear thinking. Strong work.',
+  'Make room for the unexpected.',
 ];
 
 type GlitchHeadingProviderProps = {
@@ -36,8 +44,8 @@ type GlitchHeadingProviderProps = {
 export function GlitchHeadingProvider({ children }: GlitchHeadingProviderProps) {
   const headingIds = useRef(new Set<string>());
   const previousSloganIndex = useRef(-1);
-  const [replacements, setReplacements] = useState<Record<string, string>>({});
   const [activeHeadingId, setActiveHeadingId] = useState<string | null>(null);
+  const [activeGlitchText, setActiveGlitchText] = useState('');
 
   const registerHeading = useCallback((id: string) => {
     headingIds.current.add(id);
@@ -59,13 +67,13 @@ export function GlitchHeadingProvider({ children }: GlitchHeadingProviderProps) 
         sloganIndex = (sloganIndex + 1) % alternateSlogans.length;
       }
       previousSloganIndex.current = sloganIndex;
-      setReplacements((current) => ({
-        ...current,
-        [headingId]: alternateSlogans[sloganIndex],
-      }));
+      setActiveGlitchText(alternateSlogans[sloganIndex]);
       setActiveHeadingId(headingId);
       window.clearTimeout(activeTimeout);
-      activeTimeout = window.setTimeout(() => setActiveHeadingId(null), 420);
+      activeTimeout = window.setTimeout(() => {
+        setActiveHeadingId(null);
+        setActiveGlitchText('');
+      }, 460);
     }
 
     const initialTimer = window.setTimeout(glitchHeading, 1800);
@@ -79,8 +87,8 @@ export function GlitchHeadingProvider({ children }: GlitchHeadingProviderProps) 
   }, []);
 
   const contextValue = useMemo(
-    () => ({ registerHeading, replacements, activeHeadingId }),
-    [registerHeading, replacements, activeHeadingId],
+    () => ({ registerHeading, activeHeadingId, activeGlitchText }),
+    [registerHeading, activeHeadingId, activeGlitchText],
   );
 
   return (
@@ -102,16 +110,17 @@ export function GlitchHeading({ as: Heading, children, className = '', id }: Gli
   if (!context) throw new Error('GlitchHeading must be rendered inside GlitchHeadingProvider');
   const generatedId = useId();
   const headingId = id ?? generatedId;
-  const replacement = context.replacements[headingId];
+  const isGlitching = context.activeHeadingId === headingId;
 
   useEffect(() => context.registerHeading(headingId), [context.registerHeading, headingId]);
 
   return (
     <Heading
-      className={`${className}${context.activeHeadingId === headingId ? ' heading-glitch-active' : ''}`.trim()}
+      className={`${className}${isGlitching ? ' heading-glitch-active' : ''}`.trim()}
+      data-glitch-text={isGlitching ? context.activeGlitchText : undefined}
       id={id}
     >
-      {replacement ?? children}
+      {children}
     </Heading>
   );
 }

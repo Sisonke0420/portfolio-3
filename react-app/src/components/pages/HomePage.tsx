@@ -92,7 +92,8 @@ function HomePage() {
           <p className="hero-description">
             I create visual identities and editorial design, then bring that
             thinking into web and mobile products. Distinctive design, careful
-            code, and interactions that do what they say.
+            code, and interactions that do what they say. From the first
+            question to the final handoff, every detail has a job.
           </p>
           <div className="hero-actions">
             <a className="button button-dark" href={getRouteHref('/work/')}>
@@ -110,6 +111,10 @@ function HomePage() {
               'Currently making the internet slightly tidier.',
               'Good ideas welcome. Vague briefs can be rescued.',
               'Based in Johannesburg. Mentally rearranging type.',
+              'Clear thinking, then a little bit of nerve.',
+              'Built with care. Tested in the real world.',
+              'Less filler. More feeling.',
+              'Thoughtful work for people doing good things.',
             ]}
             interval={7000}
           />
@@ -137,6 +142,12 @@ function HomePage() {
         </figure>
         <div className="hero-index"><span>01</span><span className="index-rule" /><span>04</span></div>
       </section>
+      <div className="kinetic-ticker" aria-label="Design and development disciplines">
+        <div className="kinetic-ticker-track">
+          <span>Identity systems <b>◆</b> Editorial design <b>◆</b> Digital products <b>◆</b> Creative code <b>◆</b></span>
+          <span aria-hidden="true">Identity systems <b>◆</b> Editorial design <b>◆</b> Digital products <b>◆</b> Creative code <b>◆</b></span>
+        </div>
+      </div>
 
       <section className="home-practice page-shell">
         <div className="home-practice-heading">

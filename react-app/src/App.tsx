@@ -7,7 +7,6 @@ import DesignApproachPage from './components/pages/DesignApproachPage';
 import HomePage from './components/pages/HomePage';
 import ProjectDetailPage from './components/pages/ProjectDetailPage';
 import WorkPage from './components/pages/WorkPage';
-import CustomCursor from './components/CustomCursor';
 import { GlitchHeadingProvider } from './components/GlitchHeading';
 import { InteractionSoundsProvider } from './components/InteractionSounds';
 import { pages, type Page } from './components/pageConfig';
@@ -40,7 +39,6 @@ function App({ initialPath }: AppProps) {
   const [splashState, setSplashState] = useState<'visible' | 'exiting' | 'hidden'>('visible');
   const [currentPage, setCurrentPage] = useState<Page>(startingLocation.page);
   const [projectSlug, setProjectSlug] = useState(startingLocation.projectSlug);
-  const [darkMode, setDarkMode] = useState(true);
   const selectedProject = projects.find(
     (project) => !project.externalUrl && getProjectSlug(project) === projectSlug,
   );
@@ -52,8 +50,8 @@ function App({ initialPath }: AppProps) {
       return;
     }
 
-    const exitTimer = window.setTimeout(() => setSplashState('exiting'), 1200);
-    const removeTimer = window.setTimeout(() => setSplashState('hidden'), 1750);
+    const exitTimer = window.setTimeout(() => setSplashState('exiting'), 650);
+    const removeTimer = window.setTimeout(() => setSplashState('hidden'), 850);
 
     return () => {
       window.clearTimeout(exitTimer);
@@ -81,9 +79,9 @@ function App({ initialPath }: AppProps) {
     if (!site) return;
 
     const textSelector = [
-      'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'a', 'button', 'label',
-      'li', 'blockquote', 'figcaption', 'legend', 'summary', 'dt', 'dd',
-      'th', 'td', 'caption', 'small', 'strong', 'em', 'span',
+      '.hero h1', '.home-practice-heading h2', '.home-belief h2',
+      '.section-heading h2', '.brief-playground h2', '.page-title',
+      '.about-details h2', '.about-collaboration h2', '.developer-practice > h2',
     ].join(', ');
     const textTargets = [...site.querySelectorAll<HTMLElement>(textSelector)]
       .filter((target) => {
@@ -94,19 +92,42 @@ function App({ initialPath }: AppProps) {
       });
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
+        if (!entry.isIntersecting) {
+          if (entry.boundingClientRect.bottom <= 0) {
+            entry.target.setAttribute('data-text-scroll', 'visible');
+            observer.unobserve(entry.target);
+          }
+          return;
+        }
         entry.target.setAttribute('data-text-scroll', 'visible');
         observer.unobserve(entry.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
 
+    const revealPassedTargets = () => {
+      textTargets.forEach((target) => {
+        if (
+          target.getAttribute('data-text-scroll') === 'pending'
+          && target.getBoundingClientRect().bottom <= 0
+        ) {
+          target.setAttribute('data-text-scroll', 'visible');
+          observer.unobserve(target);
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealPassedTargets, { passive: true });
     textTargets.forEach((target, index) => {
-      target.setAttribute('data-text-scroll', 'pending');
+      const alreadyAboveViewport = target.getBoundingClientRect().bottom <= 0;
+      target.setAttribute('data-text-scroll', alreadyAboveViewport ? 'visible' : 'pending');
       target.style.setProperty('--text-scroll-delay', `${(index % 5) * 35}ms`);
-      observer.observe(target);
+      if (!alreadyAboveViewport) observer.observe(target);
     });
+    const initialScrollCheck = window.requestAnimationFrame(revealPassedTargets);
 
     return () => {
+      window.removeEventListener('scroll', revealPassedTargets);
+      window.cancelAnimationFrame(initialScrollCheck);
       observer.disconnect();
       textTargets.forEach((target) => {
         target.removeAttribute('data-text-scroll');
@@ -115,29 +136,11 @@ function App({ initialPath }: AppProps) {
     };
   }, [currentPage, projectSlug]);
 
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem('portfolio-theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-      setDarkMode(savedTheme === 'dark');
-    }
-  }, []);
-
-  useEffect(() => {
-    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = darkMode ? '#171916' : '#f5f3ed';
-  }, [darkMode]);
-
-  function toggleTheme() {
-    const nextDarkMode = !darkMode;
-    setDarkMode(nextDarkMode);
-    window.localStorage.setItem('portfolio-theme', nextDarkMode ? 'dark' : 'light');
-  }
-
   return (
     <InteractionSoundsProvider>
       {splashState !== 'hidden' && (
         <div
-          className={`splash-screen${darkMode ? ' theme-dark' : ''}${splashState === 'exiting' ? ' is-exiting' : ''}`}
+          className={`splash-screen${splashState === 'exiting' ? ' is-exiting' : ''}`}
           role="region"
           aria-label="Portfolio introduction"
         >
@@ -156,12 +159,10 @@ function App({ initialPath }: AppProps) {
           <span className="splash-location">Johannesburg · South Africa</span>
         </div>
       )}
-      <div className={darkMode ? 'site theme-dark' : 'site'}>
+      <div className="site">
         <Header
           currentPage={currentPage}
           pages={pages}
-          darkMode={darkMode}
-          onToggleTheme={toggleTheme}
         />
         <div className="header-spacer" aria-hidden="true" />
         <GlitchHeadingProvider>
@@ -182,7 +183,6 @@ function App({ initialPath }: AppProps) {
         </GlitchHeadingProvider>
         <Footer />
       </div>
-      <CustomCursor darkMode={darkMode} />
     </InteractionSoundsProvider>
   );
 }

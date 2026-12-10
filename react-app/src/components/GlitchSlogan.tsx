@@ -13,7 +13,7 @@ function GlitchSlogan({ messages, className = '', interval = 6500 }: GlitchSloga
   useEffect(() => {
     if (messages.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    let finishGlitchTimer: number;
+    let finishGlitchTimer: number | undefined;
     const rotationTimer = window.setInterval(() => {
       setIsGlitching(true);
       setActiveIndex((index) => (index + 1) % messages.length);
@@ -22,7 +22,7 @@ function GlitchSlogan({ messages, className = '', interval = 6500 }: GlitchSloga
 
     return () => {
       window.clearInterval(rotationTimer);
-      window.clearTimeout(finishGlitchTimer);
+      if (finishGlitchTimer !== undefined) window.clearTimeout(finishGlitchTimer);
     };
   }, [interval, messages.length]);
 

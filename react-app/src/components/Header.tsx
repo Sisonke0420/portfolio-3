@@ -6,11 +6,9 @@ import GlitchSlogan from './GlitchSlogan';
 type HeaderProps = {
   currentPage: Page;
   pages: { id: Page; label: string }[];
-  darkMode: boolean;
-  onToggleTheme: () => void;
 };
 
-function Header({ currentPage, pages, darkMode, onToggleTheme }: HeaderProps) {
+function Header({ currentPage, pages }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -44,21 +42,19 @@ function Header({ currentPage, pages, darkMode, onToggleTheme }: HeaderProps) {
             {page.label}
           </a>
         ))}
-        <button
-          className="theme-toggle nav-theme-toggle"
-          type="button"
-          aria-label={`Switch to ${darkMode ? 'light' : 'dark'} mode`}
-          aria-pressed={darkMode}
-          onClick={onToggleTheme}
-        >
-          {darkMode ? 'Light' : 'Dark'}
-        </button>
       </nav>
       <a className="header-availability" href={getRouteHref('/contact/')}>
         <span className="availability-dot" />
         <GlitchSlogan
           className="header-slogan"
-          messages={['Open for creative projects', 'Good ideas welcome', 'Ready for the next interesting thing']}
+            messages={[
+              'Open for creative projects',
+              'Good ideas welcome',
+              'Ready for the next interesting thing',
+              'Taking on thoughtful briefs',
+              'Available for the right challenge',
+              'Let’s make something useful',
+            ]}
         />
       </a>
       <button

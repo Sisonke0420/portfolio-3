@@ -6,7 +6,13 @@ import portraitImage from '../../assets/Images/Image of me.jpg';
 function AboutPage() {
   return (
     <section className="inner-page page-shell about-page">
-      <p className="eyebrow"><span className="eyebrow-line" /> <GlitchSlogan messages={['About the practice', 'A little method, some madness', 'Curiosity, with a checklist']} /></p>
+      <p className="eyebrow"><span className="eyebrow-line" /> <GlitchSlogan messages={[
+        'About the practice',
+        'A little method, some madness',
+        'Curiosity, with a checklist',
+        'Good questions come first',
+        'Thoughtful work, built together',
+      ]} /></p>
       <div className="about-layout">
         <div>
           <GlitchHeading as="h1" className="page-title">Curious by nature.<br /><span className="serif-word">Fussy about details.</span></GlitchHeading>
@@ -14,6 +20,11 @@ function AboutPage() {
             I’m Sisonke Miya, a graphic designer and developer based in
             Johannesburg. I create distinctive visual identities and editorial
             design, and build accessible web and mobile experiences.
+          </p>
+          <p className="about-ai-copy">
+            I work collaboratively, sharing ideas early and making room for
+            useful feedback. Each project moves from clear questions to a
+            practical system people can understand, use, and keep building on.
           </p>
           <p className="about-ai-copy">
             I use AI for research and exploration, not as a substitute for
