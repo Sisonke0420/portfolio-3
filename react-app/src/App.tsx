@@ -11,6 +11,7 @@ import CustomCursor from './components/CustomCursor';
 import { GlitchHeadingProvider } from './components/GlitchHeading';
 import { InteractionSoundsProvider } from './components/InteractionSounds';
 import RubiksCube from './components/RubiksCube';
+import ScrollEnhancements from './components/ScrollEnhancements';
 import { pages, type Page } from './components/pageConfig';
 import projects, { getProjectSlug } from './components/projects';
 import { designApproaches } from './components/designApproaches';
@@ -76,6 +77,7 @@ function App({ initialPath }: AppProps) {
   return (
     <InteractionSoundsProvider>
       <CustomCursor />
+      <ScrollEnhancements />
       {splashState !== 'hidden' && (
         <div
           className={`splash-screen${splashState === 'exiting' ? ' is-exiting' : ''}`}

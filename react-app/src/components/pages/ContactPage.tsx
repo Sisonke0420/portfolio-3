@@ -84,7 +84,7 @@ function ContactPage() {
                   <option>Under R10,000</option>
                   <option>R10,000–R25,000</option>
                   <option>R25,000–R50,000</option>
-                  <option>R50,000–R100,000</option>
+                  <option>R50,000–R80,000</option>
                   <option>R100,000+</option>
                   <option value="custom">I have a different amount</option>
                 </select>

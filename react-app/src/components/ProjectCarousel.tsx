@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ArrowIcon from './ArrowIcon';
 import ProjectImage from './ProjectImage';
 import { getDesignApproachHref } from './designApproaches';
@@ -8,6 +8,7 @@ import projects, { getProjectHref } from './projects';
 function ProjectCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [noteOpen, setNoteOpen] = useState(false);
+  const touchStartX = useRef<number | null>(null);
   const activeProject = projects[activeIndex];
   const activeApproachHref = getDesignApproachHref(activeProject);
   const projectHref = getProjectHref(activeProject);
@@ -26,13 +27,45 @@ function ProjectCarousel() {
     setActiveIndex((currentIndex) => (currentIndex + 1) % projects.length);
   }
 
+  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showPrevious();
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      showNext();
+    }
+  }
+
+  function handleTouchStart(event: React.TouchEvent<HTMLDivElement>) {
+    touchStartX.current = event.touches[0].clientX;
+  }
+
+  function handleTouchEnd(event: React.TouchEvent<HTMLDivElement>) {
+    if (touchStartX.current === null) return;
+    const distance = event.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+
+    if (Math.abs(distance) < 44) return;
+    if (distance > 0) showPrevious();
+    else showNext();
+  }
+
   return (
     <div
       className="project-carousel"
       role="region"
       aria-roledescription="carousel"
       aria-label="Selected projects"
+      aria-describedby="carousel-navigation-help"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
+      <span className="carousel-navigation-help" id="carousel-navigation-help">
+        Use the left and right arrow keys or swipe to browse projects.
+      </span>
       <div className="project-carousel-viewport" aria-live="off">
         <article
           className={`project-card project-carousel-slide${activeApproachHref ? ' has-secret-approach' : ''}${noteOpen ? ' is-note-open' : ''}`}
