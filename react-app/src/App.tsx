@@ -93,7 +93,7 @@ function App({ initialPath }: AppProps) {
                 data-text="{seriously.creative}"
                 aria-label="{seriously.creative}"
               >
-                <span aria-hidden="true">{'{seriously'}<span>.</span>{'creative}'}</span>
+                <span aria-hidden="true">{'{seriously'}<span>.</span><wbr />{'creative}'}</span>
               </span>
               <div className="splash-cube-lockup">
                 <RubiksCube />
