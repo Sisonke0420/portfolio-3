@@ -6,12 +6,12 @@ type CubeFace = {
 };
 
 const faces: CubeFace[] = [
-  { name: 'front', stickers: ['blue', 'white', 'red', 'yellow', 'red', 'green', 'orange', 'yellow', 'red'] },
-  { name: 'back', stickers: ['yellow', 'green', 'orange', 'blue', 'orange', 'white', 'red', 'blue', 'green'] },
-  { name: 'right', stickers: ['white', 'red', 'yellow', 'green', 'blue', 'orange', 'red', 'white', 'blue'] },
-  { name: 'left', stickers: ['red', 'yellow', 'blue', 'orange', 'green', 'white', 'yellow', 'red', 'orange'] },
-  { name: 'top', stickers: ['green', 'orange', 'blue', 'red', 'white', 'yellow', 'blue', 'green', 'red'] },
-  { name: 'bottom', stickers: ['blue', 'red', 'green', 'orange', 'yellow', 'white', 'green', 'orange', 'blue'] },
+  { name: 'front', stickers: ['blue', 'red', 'green', 'yellow', 'red', 'green', 'white', 'green', 'green'] },
+  { name: 'back', stickers: ['green', 'white', 'blue', 'blue', 'orange', 'blue', 'blue', 'white', 'white'] },
+  { name: 'right', stickers: ['white', 'red', 'red', 'white', 'blue', 'red', 'yellow', 'yellow', 'red'] },
+  { name: 'left', stickers: ['orange', 'yellow', 'orange', 'orange', 'green', 'green', 'red', 'orange', 'red'] },
+  { name: 'top', stickers: ['white', 'orange', 'yellow', 'red', 'white', 'white', 'yellow', 'green', 'orange'] },
+  { name: 'bottom', stickers: ['blue', 'orange', 'orange', 'yellow', 'yellow', 'blue', 'green', 'blue', 'yellow'] },
 ];
 
 function RubiksCube() {

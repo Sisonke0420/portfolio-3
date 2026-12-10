@@ -969,32 +969,6 @@ body.cursor-over-card .custom-cursor-head {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
-[data-text-scroll] {
-  opacity: 0;
-}
-
-:is(h1, h2, h3, h4, h5, h6, p, a, button, label, li, blockquote, figcaption, legend, summary, dt, dd, th, td, caption, small, strong, em, span)[data-text-scroll='pending'] {
-  translate: 0 12px;
-}
-
-[data-text-scroll='visible'] {
-  opacity: 1;
-  transition: opacity .2s ease, translate .2s cubic-bezier(.2, .7, .2, 1);
-  transition-delay: var(--text-scroll-delay, 0ms);
-}
-
-:is(h1, h2, h3, h4, h5, h6, p, a, button, label, li, blockquote, figcaption, legend, summary, dt, dd, th, td, caption, small, strong, em, span)[data-text-scroll='visible'] {
-  translate: 0 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-text-scroll] {
-    opacity: 1;
-    translate: none;
-    transition: none;
-  }
-}
-
 .project-browser { display: grid; gap: 24px; }
 .project-mood-browser {
   display: grid;
@@ -1942,22 +1916,6 @@ textarea {
   animation-duration: 8s;
 }
 
-[data-text-scroll='pending'] {
-  opacity: 1 !important;
-  clip-path: inset(0 100% 0 0);
-  transform: translateX(-12px);
-}
-
-[data-text-scroll='visible'] {
-  opacity: 1 !important;
-  clip-path: inset(0);
-  transform: translateX(0);
-  transition:
-    clip-path .2s cubic-bezier(.65, 0, .35, 1),
-    transform .2s cubic-bezier(.65, 0, .35, 1);
-  transition-delay: var(--text-scroll-delay, 0ms);
-}
-
 .hero-copy {
   animation: brutal-copy-mask .5s .04s cubic-bezier(.65, 0, .35, 1) both;
 }
@@ -2032,11 +1990,6 @@ textarea {
     animation: none !important;
   }
 
-  [data-text-scroll='pending'],
-  [data-text-scroll='visible'] {
-    clip-path: none;
-    transform: none;
-  }
 }
 
 /* Final brutalist pass: shared surfaces, splash system, and low-cost motion. */
@@ -3337,6 +3290,7 @@ summary {
   height: var(--cube-size);
   justify-self: center;
   perspective: 720px;
+  filter: drop-shadow(6px 6px 0 color-mix(in srgb, var(--ink) 24%, transparent));
 }
 
 .rubiks-cube-core {
@@ -3345,7 +3299,7 @@ summary {
   height: 100%;
   transform: rotateX(-24deg) rotateY(-28deg);
   transform-style: preserve-3d;
-  animation: rubiks-cube-solve .8s cubic-bezier(.2, .75, .2, 1) both;
+  animation: rubiks-cube-solve .9s cubic-bezier(.16, .84, .27, 1) both;
 }
 
 .rubiks-cube-face {
@@ -3394,19 +3348,25 @@ summary {
 
 .rubiks-sticker {
   background: var(--cube-start);
-  animation: rubiks-sticker-solve .45s steps(1, end) both;
+  animation: rubiks-sticker-solve .52s steps(1, end) both;
 }
 
-.rubiks-cube-face > .rubiks-sticker:nth-child(-n+3) {
+.rubiks-cube-face > .rubiks-sticker:nth-child(5) {
   animation-delay: 0ms;
 }
 
-.rubiks-cube-face > .rubiks-sticker:nth-child(n+4):nth-child(-n+6) {
-  animation-delay: 120ms;
+.rubiks-cube-face > .rubiks-sticker:nth-child(2),
+.rubiks-cube-face > .rubiks-sticker:nth-child(4),
+.rubiks-cube-face > .rubiks-sticker:nth-child(6),
+.rubiks-cube-face > .rubiks-sticker:nth-child(8) {
+  animation-delay: 100ms;
 }
 
-.rubiks-cube-face > .rubiks-sticker:nth-child(n+7) {
-  animation-delay: 240ms;
+.rubiks-cube-face > .rubiks-sticker:nth-child(1),
+.rubiks-cube-face > .rubiks-sticker:nth-child(3),
+.rubiks-cube-face > .rubiks-sticker:nth-child(7),
+.rubiks-cube-face > .rubiks-sticker:nth-child(9) {
+  animation-delay: 200ms;
 }
 
 .rubiks-sticker--blue { --cube-start: #2867c7; }
@@ -3417,16 +3377,17 @@ summary {
 .rubiks-sticker--orange { --cube-start: #ed8a24; }
 
 @keyframes rubiks-cube-solve {
-  0% { transform: rotateX(-24deg) rotateY(-28deg); }
-  23% { transform: rotateX(-24deg) rotateY(62deg); }
-  47% { transform: rotateX(-24deg) rotateY(152deg); }
-  72% { transform: rotateX(10deg) rotateY(242deg); }
-  100% { transform: rotateX(10deg) rotateY(332deg); }
+  0% { transform: rotateX(-24deg) rotateY(-28deg) scale(.9); }
+  18% { transform: rotateX(-24deg) rotateY(62deg) scale(1); }
+  38% { transform: rotateX(66deg) rotateY(62deg); }
+  58% { transform: rotateX(66deg) rotateY(152deg); }
+  78% { transform: rotateX(-24deg) rotateY(152deg); }
+  100% { transform: rotateX(-24deg) rotateY(62deg); }
 }
 
 @keyframes rubiks-sticker-solve {
-  0%, 45% { background: var(--cube-start); }
-  46%, 100% { background: var(--cube-solved); }
+  0%, 35% { background: var(--cube-start); }
+  36%, 100% { background: var(--cube-solved); }
 }
 
 @media (max-width: 560px) {
