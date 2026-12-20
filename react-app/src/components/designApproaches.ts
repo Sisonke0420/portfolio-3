@@ -69,8 +69,3 @@ export const designApproaches: DesignApproach[] = [
     ],
   },
 ];
-
-export function getDesignApproachHref(project: Project): string | undefined {
-  const approach = designApproaches.find((item) => item.project.number === project.number);
-  return approach ? `/studio-notes/${approach.slug}/` : undefined;
-}

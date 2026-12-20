@@ -2,11 +2,25 @@ import { useState, type FormEvent } from 'react';
 import ArrowIcon from '../ArrowIcon';
 import { GlitchHeading } from '../GlitchHeading';
 import GlitchSlogan from '../GlitchSlogan';
-import SnakeGame from '../SnakeGame';
-import TapSparkGame from '../TapSparkGame';
 
 function ContactPage() {
   const [customBudget, setCustomBudget] = useState(false);
+  const [copyStatus, setCopyStatus] = useState('');
+  const emailAddress = '0420nathi@gmail.com';
+
+  async function copyEmailAddress() {
+    if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+      setCopyStatus('Copying is unavailable here. Select the address and copy it manually.');
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopyStatus('Email address copied.');
+    } catch {
+      setCopyStatus('Could not copy the address. Select it and copy it manually.');
+    }
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -28,20 +42,26 @@ function ContactPage() {
       formData.get('project'),
     ].join('\n');
     // Compose the enquiry in the visitor's email app; this form does not send data to a server.
-    window.location.href = `mailto:0420nathi@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   return (
-    <section className="inner-page page-shell contact-page">
+    <section className="inner-page page-shell contact-page" id="contact">
       <p className="eyebrow"><span className="eyebrow-line" /> <GlitchSlogan messages={['Hello, interesting person', 'Well hello, good idea', 'A project is plotting something']} /></p>
       <div className="contact-content">
         <div>
-          <GlitchHeading as="h1" className="page-title">Have a good idea?<br /><span className="serif-word">Let’s give it a go.</span></GlitchHeading>
+          <GlitchHeading as="h2" className="page-title">Have a good idea?<br /><span className="serif-word">Let’s give it a go.</span></GlitchHeading>
           <p className="large-copy">For visual identity, editorial design, web or mobile, audio, moving image, or application systems, tell me what you’re making and what a good result looks like.</p>
           <p className="contact-aside">A rough brief is welcome. So is a first draft. They can both arrive in their comfortable clothes.</p>
-          <a className="contact-email" href="mailto:0420nathi@gmail.com">
-            0420nathi@gmail.com <ArrowIcon diagonal />
-          </a>
+          <div className="contact-email-actions">
+            <a className="contact-email" href={`mailto:${emailAddress}`}>
+              {emailAddress} <ArrowIcon diagonal />
+            </a>
+            <button className="contact-copy-email" type="button" onClick={copyEmailAddress}>
+              Copy email
+            </button>
+            <span className="contact-copy-status" role="status">{copyStatus}</span>
+          </div>
           <form className="contact-form" onSubmit={handleSubmit}>
             <label>
               Your name
@@ -123,14 +143,6 @@ function ContactPage() {
             </p>
           </div>
         </div>
-        <aside className="contact-card" aria-label="A small distraction">
-          <div className="contact-game-desktop">
-            <SnakeGame />
-          </div>
-          <div className="contact-game-mobile">
-            <TapSparkGame />
-          </div>
-        </aside>
       </div>
       <div className="contact-footer">
         <span>Johannesburg, GP</span>

@@ -57,7 +57,7 @@ function CustomCursor() {
             : control?.matches('.project-mood-filter') ? 'sort'
               : control?.tagName === 'A' ? 'view'
                 : control ? 'go'
-                  : hoveredElement?.closest('.project-card, .about-card, .discipline-card, .tool-list li, .contact-card, .approach-principle')
+                  : hoveredElement?.closest('.project-card, .about-card, .discipline-card, .tool-list li, .approach-principle')
                     ? 'peek'
                     : 'go';
       if (labelRef.current) labelRef.current.textContent = cursorLabel;
@@ -70,7 +70,6 @@ function CustomCursor() {
         '.about-card',
         '.discipline-card',
         '.tool-list li',
-        '.contact-card',
         '.approach-principle',
       ].join(', '))));
 

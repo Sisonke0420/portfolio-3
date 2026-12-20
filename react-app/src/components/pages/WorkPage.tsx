@@ -1,14 +1,13 @@
-import Callout from '../Callout';
 import { GlitchHeading } from '../GlitchHeading';
 import GlitchSlogan from '../GlitchSlogan';
 import ProjectGrid from '../ProjectGrid';
 
 function WorkPage() {
   return (
-    <section className="inner-page page-shell work-page">
+    <section className="inner-page page-shell work-page" id="work">
       <p className="eyebrow"><span className="eyebrow-line" /> <GlitchSlogan messages={['Portfolio · 2022—2026', 'Proof of curiosity · 2022—2026', 'A selection of solved puzzles']} /></p>
       <div className="work-heading">
-        <GlitchHeading as="h1" className="page-title">Ideas, shaped<br />with <span className="serif-word">a point to make.</span></GlitchHeading>
+        <GlitchHeading as="h2" className="page-title">Ideas, shaped<br />with <span className="serif-word">a point to make.</span></GlitchHeading>
         <p>Identity, image-making, motion, and digital experiences—each built around a clear idea and a point of view.</p>
       </div>
       <p className="work-introduction">
@@ -24,7 +23,6 @@ function WorkPage() {
           with what it needs to do, who it is for, and when it needs to launch.
         </p>
       </div>
-      <Callout />
     </section>
   );
 }

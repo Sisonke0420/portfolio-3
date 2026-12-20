@@ -1,37 +1,33 @@
 import { useState } from 'react';
 import ArrowIcon from './ArrowIcon';
 import ProjectImage from './ProjectImage';
-import { getDesignApproachHref } from './designApproaches';
-import projects, { getProjectHref, projectMoods, type Project, type ProjectMood } from './projects';
-import { getRouteHref } from './pageConfig';
-
-type ProjectGridProps = {
-  limit?: number;
-};
+import { designApproaches } from './designApproaches';
+import projects, { projectMoods, type Project, type ProjectMood } from './projects';
 
 function ProjectCard({ project }: { project: Project }) {
   const [noteOpen, setNoteOpen] = useState(false);
-  const approachHref = getDesignApproachHref(project);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const approach = designApproaches.find((item) => item.project.number === project.number);
   const noteId = `project-note-${project.number}`;
-  const projectHref = getProjectHref(project);
+  const detailsId = `project-details-${project.number}`;
   const externalLinkProps = project.externalUrl
     ? { target: '_blank', rel: 'noopener noreferrer', title: 'Opens in a new tab' }
     : {};
+  const toggleDetails = () => setDetailsOpen((open) => !open);
 
   return (
-    <article className={`project-card${approachHref ? ' has-secret-approach' : ''}${noteOpen ? ' is-note-open' : ''}`}>
+    <article className={`project-card${detailsOpen ? ' is-details-open' : ''}${noteOpen ? ' is-note-open' : ''}`}>
       <div className={`project-art ${project.image || project.video ? 'project-art-image-slide' : project.className}`}>
         {project.image ? (
           <ProjectImage
             src={project.image}
             alt={project.imageAlt ?? `${project.title} project artwork`}
             contained={project.containImage}
-            href={getProjectHref(project)}
           />
         ) : project.externalUrl ? (
           <a
             className={`project-website-preview project-website-preview-${project.previewTheme ?? 'storefront'}`}
-            href={projectHref}
+            href={project.externalUrl}
             {...externalLinkProps}
             aria-label={`Open ${project.title} (opens in a new tab)`}
           >
@@ -48,11 +44,18 @@ function ProjectCard({ project }: { project: Project }) {
             <span className="website-preview-decoration" aria-hidden="true" />
           </a>
         ) : project.video ? (
-          <a className="project-art-video-link project-video-teaser" href={getProjectHref(project)} aria-label={`View project: ${project.title}`}>
+          <button
+            className="project-art-video-link project-video-teaser"
+            type="button"
+            aria-label={`Open case study: ${project.title}`}
+            aria-expanded={detailsOpen}
+            aria-controls={detailsId}
+            onClick={toggleDetails}
+          >
             <span>Moving image</span>
             <strong>{project.title}</strong>
-            <span className="project-video-teaser-action">Play in case study <ArrowIcon diagonal /></span>
-          </a>
+            <span className="project-video-teaser-action">Open case study <ArrowIcon diagonal /></span>
+          </button>
         ) : (
           <>
             <span className="project-art-mark">
@@ -62,34 +65,84 @@ function ProjectCard({ project }: { project: Project }) {
             <span className="project-art-number">{project.number}</span>
           </>
         )}
-        {approachHref && (
-          <a
-            className="project-secret-hint"
-            href={getRouteHref(approachHref)}
-            aria-label={`Discover the hidden design approach for ${project.title}`}
-          >
-            <span>See the thinking behind it</span><ArrowIcon diagonal />
-          </a>
-        )}
         <span className="project-annotation" aria-label={`Studio annotation: ${project.annotation}`}>
           <span aria-hidden="true">↗</span> {project.annotation}
         </span>
       </div>
       <div className="project-meta">
         <div>
-          <h3><a href={projectHref} {...externalLinkProps}>{project.title}</a></h3>
+          <h3>
+            {project.externalUrl ? (
+              <a href={project.externalUrl} {...externalLinkProps}>{project.title}</a>
+            ) : (
+              <button
+                className="project-title-toggle"
+                type="button"
+                aria-expanded={detailsOpen}
+                aria-controls={detailsId}
+                onClick={toggleDetails}
+              >
+                {project.title}
+              </button>
+            )}
+          </h3>
           <p>{project.category}</p>
         </div>
-        <a
-          className="project-arrow"
-          href={projectHref}
-          {...externalLinkProps}
-          aria-label={project.externalUrl ? `Visit the ${project.title} website (opens in a new tab)` : `Read the ${project.title} case study`}
-        >
-          <ArrowIcon diagonal />
-        </a>
+        {project.externalUrl ? (
+          <a
+            className="project-arrow"
+            href={project.externalUrl}
+            {...externalLinkProps}
+            aria-label={`Visit the ${project.title} website (opens in a new tab)`}
+          >
+            <ArrowIcon diagonal />
+          </a>
+        ) : (
+          <button
+            className="project-arrow project-details-toggle"
+            type="button"
+            aria-label={`${detailsOpen ? 'Hide' : 'Read'} the ${project.title} case study`}
+            aria-expanded={detailsOpen}
+            aria-controls={detailsId}
+            onClick={toggleDetails}
+          >
+            <ArrowIcon diagonal />
+          </button>
+        )}
       </div>
       <p className="project-summary">{project.summary}</p>
+      <div className="project-inline-details" id={detailsId} hidden={!detailsOpen}>
+        <p>{project.detail}</p>
+        {approach && (
+          <div className="project-approach-inline">
+            <p className="eyebrow">{approach.title}</p>
+            <p>{approach.introduction}</p>
+            <p>{approach.approach}</p>
+            <ul>
+              {approach.principles.map((principle) => (
+                <li key={principle.title}>
+                  <strong>{principle.title}</strong>
+                  <span>{principle.description}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {project.gallery && (
+          <div className="project-detail-gallery">
+            {project.gallery.map((media, index) => (
+              <figure className="project-detail-gallery-item" key={`${media.src}-${index}`}>
+                {media.type === 'image' ? (
+                  <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+                ) : (
+                  <video src={media.src} controls preload="none" playsInline aria-label={media.alt} />
+                )}
+                <figcaption>{media.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+      </div>
       <button
         className="project-note-toggle"
         type="button"
@@ -100,24 +153,31 @@ function ProjectCard({ project }: { project: Project }) {
         {noteOpen ? 'Hide the tiny process note' : 'A tiny process note'}
       </button>
       <p className="project-fun-note" id={noteId}>{project.funNote}</p>
-      {approachHref && (
-        <a className="project-secret-link" href={getRouteHref(approachHref)}>
-          See how the idea came together <ArrowIcon diagonal />
-        </a>
-      )}
     </article>
   );
 }
 
-function ProjectGrid({ limit }: ProjectGridProps) {
+function ProjectGrid() {
   const [activeMood, setActiveMood] = useState<ProjectMood | null>(null);
-  const moodProjects = activeMood
-    ? projects.filter((project) => project.moods.includes(activeMood))
-    : projects;
-  const visibleProjects = limit ? moodProjects.slice(0, limit) : moodProjects;
+  const [searchText, setSearchText] = useState('');
+  const normalizedSearch = searchText.trim().toLowerCase();
+  const visibleProjects = projects.filter((project) => {
+    const matchesMood = activeMood === null || project.moods.includes(activeMood);
+    const searchableText = `${project.title} ${project.category} ${project.summary} ${project.detail}`.toLowerCase();
+    return matchesMood && (!normalizedSearch || searchableText.includes(normalizedSearch));
+  });
 
   return (
     <div className="project-browser">
+      <label className="project-search">
+        <span>Search projects</span>
+        <input
+          type="search"
+          value={searchText}
+          onChange={(event) => setSearchText(event.target.value)}
+          placeholder="Name, type, or idea"
+        />
+      </label>
       <div className="project-mood-browser" role="group" aria-label="Browse projects by mood">
         <div>
           <p className="eyebrow">Pick a feeling</p>
@@ -146,13 +206,15 @@ function ProjectGrid({ limit }: ProjectGridProps) {
           ))}
         </div>
         <p className="project-mood-count" aria-live="polite">
-          {visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'} in this little pile
+          {visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'} {normalizedSearch || activeMood ? 'found' : 'in this little pile'}
         </p>
       </div>
       <div className="project-grid" key={activeMood ?? 'all'}>
-        {visibleProjects.map((project) => (
+        {visibleProjects.length > 0 ? visibleProjects.map((project) => (
           <ProjectCard key={project.number} project={project} />
-        ))}
+        )) : (
+          <p className="project-empty-state" role="status">No projects match that search. Try another term or mood.</p>
+        )}
       </div>
     </div>
   );

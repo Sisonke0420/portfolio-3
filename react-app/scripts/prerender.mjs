@@ -32,11 +32,7 @@ const server = await createServer({
 });
 
 try {
-  const [{ render }, { default: projects, getProjectSlug }, { designApproaches }] = await Promise.all([
-    server.ssrLoadModule('/src/entry-server.tsx'),
-    server.ssrLoadModule('/src/components/projects.ts'),
-    server.ssrLoadModule('/src/components/designApproaches.ts'),
-  ]);
+  const { render } = await server.ssrLoadModule('/src/entry-server.tsx');
   const shell = await readFile(path.join(outputRoot, 'index.html'), 'utf8');
   const manifest = JSON.parse(
     await readFile(path.join(outputRoot, 'manifest.json'), 'utf8'),
@@ -60,31 +56,6 @@ try {
       title: 'Sisonke Miya — Graphic Designer & Developer',
       description: 'Thoughtful visual identities, graphic design, and accessible digital experiences by Sisonke Miya.',
     },
-    {
-      path: '/about/',
-      title: 'About — Sisonke Miya',
-      description: 'Meet Sisonke Miya, a graphic designer and developer focused on visual storytelling and accessible digital experiences.',
-    },
-    {
-      path: '/work/',
-      title: 'Selected Work — Sisonke Miya',
-      description: 'Explore selected graphic design, typography, editorial, art direction, and video projects by Sisonke Miya.',
-    },
-    {
-      path: '/contact/',
-      title: 'Contact — Sisonke Miya',
-      description: 'Get in touch with Sisonke Miya about graphic design, brand identity, and digital experience projects.',
-    },
-    ...projects.filter((project) => !project.externalUrl).map((project) => ({
-      path: `/work/${getProjectSlug(project)}/`,
-      title: `${project.title} — Sisonke Miya`,
-      description: project.summary,
-    })),
-    ...designApproaches.map((approach) => ({
-      path: `/studio-notes/${approach.slug}/`,
-      title: `${approach.title} — Studio Notes by Sisonke Miya`,
-      description: approach.introduction,
-    })),
   ];
   const escapeHtml = (value) => value
     .replaceAll('&', '&amp;')
@@ -100,7 +71,7 @@ try {
     // Generate a complete HTML document per route so pages work before client-side hydration.
     let html = shell.replace(
       '<div id="root"></div>',
-      `<div id="root">${render(route.path)}</div>`,
+      `<div id="root">${render()}</div>`,
     );
 
     for (const [source, built] of assetUrls) {

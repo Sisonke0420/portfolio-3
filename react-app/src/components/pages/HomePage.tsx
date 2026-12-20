@@ -2,8 +2,6 @@ import { useState } from 'react';
 import ArrowIcon from '../ArrowIcon';
 import { GlitchHeading } from '../GlitchHeading';
 import GlitchSlogan from '../GlitchSlogan';
-import ProjectCarousel from '../ProjectCarousel';
-import { getRouteHref } from '../pageConfig';
 import heroProjectImage from '../../assets/Images/geometric-instagram-453-portrait-1080x1350.png';
 
 const briefProjects = ['a neighborhood café', 'a tiny culture festival', 'a clever new app', 'a very ambitious bookshop', 'a community art space'];
@@ -21,21 +19,6 @@ type CreativeDirection = {
   prompt: string;
   firstMove: string;
 };
-
-function FeaturedWork() {
-  return (
-    <section className="featured-section page-shell">
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow"><span className="eyebrow-line" /> Selected projects</p>
-          <GlitchHeading as="h2">Selected work<br /><span className="serif-word">with intent (and snacks).</span></GlitchHeading>
-        </div>
-        <a className="text-link" href={getRouteHref('/work/')}>View all projects <ArrowIcon /></a>
-      </div>
-      <ProjectCarousel />
-    </section>
-  );
-}
 
 function HomePage() {
   const [project, setProject] = useState(briefProjects[0]);
@@ -80,7 +63,7 @@ function HomePage() {
   }
 
   return (
-    <div className="home-page">
+    <div className="home-page" id="home">
       <section className="hero page-shell">
         <div className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-line" /> Designer &amp; developer</p>
@@ -96,10 +79,10 @@ function HomePage() {
             question to the final handoff, every detail has a job.
           </p>
           <div className="hero-actions">
-            <a className="button button-dark" href={getRouteHref('/work/')}>
+            <a className="button button-dark" href="#work">
               View selected work <ArrowIcon />
             </a>
-            <a className="text-link" href={getRouteHref('/about/')}>About the practice</a>
+            <a className="text-link" href="#about">About the practice</a>
           </div>
           <div className="hero-note">
             <span>Johannesburg, South Africa<br />Available worldwide</span>
@@ -201,11 +184,10 @@ function HomePage() {
               on a small screen, and whether each interaction does what it
               promises. Distinctive, inclusive, and refreshingly predictable.
             </p>
-            <a className="text-link" href={getRouteHref('/about/')}>Explore my approach <ArrowIcon /></a>
+            <a className="text-link" href="#about">Explore my approach <ArrowIcon /></a>
           </div>
         </div>
       </section>
-      <FeaturedWork />
       <section className="brief-playground page-shell" aria-labelledby="brief-playground-heading">
         <p className="eyebrow"><span className="eyebrow-line" /> A tiny creative detour</p>
         <div className="brief-playground-content">
@@ -262,7 +244,7 @@ function HomePage() {
               <button className="text-link brief-copy" type="button" onClick={copyDirection}>
                 Copy this direction <span aria-hidden="true">↗</span>
               </button>
-              <a className="text-link" href={getRouteHref('/contact/')}>Turn it into a real brief <ArrowIcon /></a>
+              <a className="text-link" href="#contact">Turn it into a real brief <ArrowIcon /></a>
               <span className="brief-copy-status" role="status">{copyStatus}</span>
             </div>
           </div>

@@ -6,7 +6,7 @@ type GlitchSloganProps = {
   interval?: number;
 };
 
-function GlitchSlogan({ messages, className = '', interval = 6500 }: GlitchSloganProps) {
+function GlitchSlogan({ messages, className = '', interval = 5400 }: GlitchSloganProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isGlitching, setIsGlitching] = useState(false);
 
@@ -17,7 +17,7 @@ function GlitchSlogan({ messages, className = '', interval = 6500 }: GlitchSloga
     const rotationTimer = window.setInterval(() => {
       setIsGlitching(true);
       setActiveIndex((index) => (index + 1) % messages.length);
-      finishGlitchTimer = window.setTimeout(() => setIsGlitching(false), 420);
+      finishGlitchTimer = window.setTimeout(() => setIsGlitching(false), 560);
     }, interval);
 
     return () => {

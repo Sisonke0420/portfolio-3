@@ -1,9 +1,11 @@
 import {
+  cloneElement,
   createContext,
   useCallback,
   useContext,
   useEffect,
   useId,
+  isValidElement,
   useMemo,
   useRef,
   useState,
@@ -36,6 +38,33 @@ const alternateSlogans = [
   'Clear thinking. Strong work.',
   'Make room for the unexpected.',
 ];
+
+function staggerWords(children: ReactNode, wordIndex: { current: number }): ReactNode {
+  if (typeof children === 'string') {
+    return children.split(/(\s+)/).map((part, index) => {
+      if (/^\s+$/.test(part)) return part;
+      const delay = wordIndex.current * 55;
+      wordIndex.current += 1;
+      return (
+        <span className="heading-word" style={{ animationDelay: `${delay}ms` }} key={`${part}-${index}-${delay}`}>
+          {part}
+        </span>
+      );
+    });
+  }
+
+  if (Array.isArray(children)) {
+    return children.map((child, index) => (
+      <span key={index}>{staggerWords(child, wordIndex)}</span>
+    ));
+  }
+
+  if (isValidElement<{ children?: ReactNode }>(children) && children.props.children !== undefined) {
+    return cloneElement(children, undefined, staggerWords(children.props.children, wordIndex));
+  }
+
+  return children;
+}
 
 type GlitchHeadingProviderProps = {
   children: ReactNode;
@@ -73,11 +102,11 @@ export function GlitchHeadingProvider({ children }: GlitchHeadingProviderProps) 
       activeTimeout = window.setTimeout(() => {
         setActiveHeadingId(null);
         setActiveGlitchText('');
-      }, 460);
+      }, 620);
     }
 
     const initialTimer = window.setTimeout(glitchHeading, 1800);
-    const interval = window.setInterval(glitchHeading, 5200);
+    const interval = window.setInterval(glitchHeading, 4200);
 
     return () => {
       window.clearTimeout(initialTimer);
@@ -111,6 +140,9 @@ export function GlitchHeading({ as: Heading, children, className = '', id }: Gli
   const generatedId = useId();
   const headingId = id ?? generatedId;
   const isGlitching = context.activeHeadingId === headingId;
+  const headingChildren = Heading === 'h1'
+    ? staggerWords(children, { current: 0 })
+    : children;
 
   useEffect(() => context.registerHeading(headingId), [context.registerHeading, headingId]);
 
@@ -120,7 +152,7 @@ export function GlitchHeading({ as: Heading, children, className = '', id }: Gli
       data-glitch-text={isGlitching ? context.activeGlitchText : undefined}
       id={id}
     >
-      {children}
+      {headingChildren}
     </Heading>
   );
 }

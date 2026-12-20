@@ -1,11 +1,10 @@
-import Callout from '../Callout';
 import { GlitchHeading } from '../GlitchHeading';
 import GlitchSlogan from '../GlitchSlogan';
 import portraitImage from '../../assets/Images/Image of me.jpg';
 
 function AboutPage() {
   return (
-    <section className="inner-page page-shell about-page">
+    <section className="inner-page page-shell about-page" id="about">
       <p className="eyebrow"><span className="eyebrow-line" /> <GlitchSlogan messages={[
         'About the practice',
         'A little method, some madness',
@@ -15,7 +14,7 @@ function AboutPage() {
       ]} /></p>
       <div className="about-layout">
         <div>
-          <GlitchHeading as="h1" className="page-title">Curious by nature.<br /><span className="serif-word">Fussy about details.</span></GlitchHeading>
+          <GlitchHeading as="h2" className="page-title">Curious by nature.<br /><span className="serif-word">Fussy about details.</span></GlitchHeading>
           <p className="large-copy">
             I’m Sisonke Miya, a graphic designer and developer based in
             Johannesburg. I create distinctive visual identities and editorial
@@ -67,7 +66,6 @@ function AboutPage() {
           <li><span>Git + GitHub</span><span>Version control and collaboration</span></li>
         </ul>
       </section>
-      <Callout />
     </section>
   );
 }

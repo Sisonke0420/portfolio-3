@@ -1,4 +1,3 @@
-import { getRouteHref } from './pageConfig';
 import Wordmark from './Wordmark';
 import { useEffect, useState } from 'react';
 
@@ -22,7 +21,7 @@ function Footer() {
 
   return (
     <footer className="site-footer page-shell">
-      <Wordmark href={getRouteHref('/')} />
+      <Wordmark href="#home" />
       <p>Visual identity · Editorial design · Digital products</p>
       <div className="footer-studio-status" aria-label={`Johannesburg studio time ${studioTime}`}>
         <span className="footer-status-dot" aria-hidden="true" />

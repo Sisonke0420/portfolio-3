@@ -17,8 +17,6 @@ import motion601 from '../assets/Images/geometric-instagram-601-portrait-1080x13
 import motion854 from '../assets/Images/geometric-instagram-854-story-1080x1920.mp4';
 import motion774 from '../assets/Images/geometric-x-774-portrait-720x900.mp4';
 import portfolioFilm from '../assets/Images/portfolio video.mp4';
-import { getRouteHref } from './pageConfig';
-
 export type ProjectMedia = {
   type: 'image' | 'video';
   src: string;
@@ -57,17 +55,12 @@ export const projectMoods: { id: ProjectMood; label: string; prompt: string }[] 
   { id: 'useful', label: 'Make it work', prompt: 'For thoughtful systems, pages, and details.' },
 ];
 
-// Project detail routes are derived from titles so links and prerendered paths stay consistent.
+// Stable slugs let design notes find their related project without duplicating project data.
 export function getProjectSlug(project: Project): string {
   return project.title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-}
-
-export function getProjectHref(project: Project): string {
-  if (project.externalUrl) return project.externalUrl;
-  return getRouteHref(`/work/${getProjectSlug(project)}/`);
 }
 
 const motionGallery: ProjectMedia[] = [
