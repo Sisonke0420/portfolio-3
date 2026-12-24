@@ -42,7 +42,7 @@ function ContactPage() {
 
     try {
       await navigator.clipboard.writeText(emailAddress);
-      setCopyStatus('Email address copied.');
+      setCopyStatus('Copied! Your future self says thanks.');
     } catch {
       setCopyStatus('Could not copy the address. Select it and copy it manually.');
     }
@@ -88,7 +88,7 @@ function ContactPage() {
         setSubmitStatus(`The enquiry could not be sent (HTTP ${response.status}). Please email ${emailAddress} instead.`);
         return;
       }
-      setSubmitStatus('Thanks — your enquiry has been sent.');
+      setSubmitStatus('Thanks — your idea is on its way. I’ll be in touch.');
     } catch (error) {
       setSubmitError(true);
       const reason = error instanceof Error ? ` (${error.message})` : '';
@@ -100,29 +100,29 @@ function ContactPage() {
 
   return (
     <section className="inner-page page-shell contact-page" id="contact">
-      <p className="eyebrow"><span className="eyebrow-line" /> <GlitchSlogan messages={['Hello, interesting person', 'Well hello, good idea', 'A project is plotting something']} /></p>
+      <p className="eyebrow"><span className="eyebrow-line" /> <GlitchSlogan messages={['Hello, interesting person', 'Your next good idea called', 'A project is plotting something']} /></p>
       <div className="contact-content">
         <div className="contact-main">
-          <GlitchHeading as="h2" className="page-title">Let’s build<br /><span className="serif-word">something good.</span></GlitchHeading>
-          <p className="large-copy">For visual identity, editorial design, web and mobile, audio, moving image, or application systems, tell me what you’re making and what a good result would look like.</p>
-          <p className="contact-aside">A rough brief is welcome. So is an early draft—no need to dress it up.</p>
+          <GlitchHeading as="h2" className="page-title">Got a good<br /><span className="serif-word">what-if?</span></GlitchHeading>
+          <p className="large-copy">Brand, editorial, web, mobile, moving image—or that idea in your notes app you keep reopening. Tell me what you’re making and what a win would look like.</p>
+          <p className="contact-aside">A rough idea is absolutely enough. I can help with the questions (and the commas).</p>
           <div className="contact-email-actions">
             <a className="contact-email" href={`mailto:${emailAddress}`}>
               {emailAddress} <ArrowIcon diagonal />
             </a>
             <button className="contact-copy-email" type="button" onClick={copyEmailAddress}>
-              Copy email
+              Copy my email
             </button>
             <span className="contact-copy-status" role="status">{copyStatus}</span>
           </div>
           {bookingUrl && (
             <a className="text-link contact-booking-link" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-              Book an introductory call <ArrowIcon diagonal />
+              Have a quick chat <ArrowIcon diagonal />
             </a>
           )}
           <form className="contact-form" onSubmit={handleSubmit} aria-busy={isSubmitting}>
             <label>
-              Your name
+              What should I call you?
               <input autoComplete="name" name="name" required />
             </label>
             <label>
@@ -130,7 +130,7 @@ function ContactPage() {
               <input autoComplete="email" name="email" required type="email" />
             </label>
             <label>
-              What kind of help do you need?
+              What are we making?
               <select name="service" defaultValue="">
                 <option value="">Choose a service (optional)</option>
                 <option>Visual identity and editorial design</option>
@@ -142,7 +142,7 @@ function ContactPage() {
             </label>
             <div className="contact-form-row">
               <label>
-                Ideal timing
+                When are we hoping to launch?
                 <select name="timeline" defaultValue="">
                   <option value="">Still figuring it out</option>
                   <option>As soon as possible</option>
@@ -152,7 +152,7 @@ function ContactPage() {
                 </select>
               </label>
               <label>
-                Estimated budget (ZAR)
+                Budget ballpark (ZAR)
                 <select
                   name="budget"
                   defaultValue=""
@@ -183,11 +183,11 @@ function ContactPage() {
               </label>
             )}
             <label>
-              Tell me about the project
-              <textarea name="project" required rows={5} placeholder="What are you making, who is it for, and what would a good result look like?" />
+              Give me the short version
+              <textarea name="project" required rows={5} placeholder="What are we making, who is it for, and what would make you say “nailed it”?" />
             </label>
             <button className="button button-dark" type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Sending…' : formspreeId ? 'Send enquiry' : 'Open email app'} <ArrowIcon />
+              {isSubmitting ? 'Sending…' : formspreeId ? 'Send the idea' : 'Open email app'} <ArrowIcon />
             </button>
             <p className="contact-form-note">
               {formspreeId
@@ -197,17 +197,17 @@ function ContactPage() {
             <p className="contact-submit-status" role={submitError ? 'alert' : 'status'}>{submitStatus}</p>
           </form>
           <div className="contact-guidance">
-            <p className="eyebrow"><span className="eyebrow-line" /> Helpful project details</p>
+            <p className="eyebrow"><span className="eyebrow-line" /> The useful bits</p>
             <p>
-              A useful starting point is what the project is, who it is for,
-              what you need made, and when you hope to launch. A budget range
-              helps shape a realistic scope. If some details are still unclear,
-              “not sure yet” is a perfectly good answer.
+              Tell me what it is, who it is for, what needs making, and when
+              you hope to launch. A budget range helps keep the plan realistic.
+              Still figuring things out? “Not sure yet” is a perfectly good
+              place to start.
             </p>
           </div>
         </div>
         <aside className="contact-location" aria-label="Studio location">
-          <p className="eyebrow"><span className="eyebrow-line" /> Johannesburg studio</p>
+          <p className="eyebrow"><span className="eyebrow-line" /> Johannesburg, with the world in mind</p>
           <div className="contact-map">
             <iframe
               title="Map of Johannesburg, South Africa"

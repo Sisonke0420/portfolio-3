@@ -6,28 +6,29 @@ function AboutPage() {
   return (
     <section className="inner-page page-shell about-page" id="about">
       <p className="eyebrow"><span className="eyebrow-line" /> <GlitchSlogan messages={[
-        'About the practice',
-        'A little method, some madness',
-        'Curiosity, with a checklist',
-        'Good questions come first',
-        'Thoughtful work, built together',
+        'The person behind the pixels',
+        'A little method, plenty of curiosity',
+        'Good questions. Better kerning.',
+        'Thoughtful work, minus the drama',
+        'Professional curiosity, neatly organised',
       ]} /></p>
       <div className="about-layout">
         <div>
-          <GlitchHeading as="h2" className="page-title">Curious.<br /><span className="serif-word">Detail-focused.</span></GlitchHeading>
+          <GlitchHeading as="h2" className="page-title">Curious.<br /><span className="serif-word">Detail-obsessed.</span></GlitchHeading>
           <p className="large-copy">
-            I’m Sisonke Miya, a graphic designer and developer based in
-            Johannesburg. I create distinctive visual identities and editorial
-            design, and build accessible web and mobile experiences.
+            I’m Sisonke Miya—a Johannesburg-based graphic designer and
+            developer who likes a strong typeface, a clear brief, and buttons
+            that do what they say. I make distinctive identities and useful
+            digital experiences.
           </p>
           <p className="about-ai-copy">
-            I work collaboratively, sharing ideas early and making room for
-            useful feedback. Each project moves from clear questions to a
-            practical system people can understand, use, and keep building on.
+            I share rough ideas early, invite useful feedback, and keep the
+            ego out of the room. The goal: a practical system people can
+            understand, use, and build on.
           </p>
           <p className="about-ai-copy">
-            I use AI to support research and exploration—not to replace human
-            judgement or careful review.
+            AI can help me explore options. The judgement, editing, and
+            responsibility stay human.
           </p>
           <a className="button button-dark about-cv-link" href={`${import.meta.env.BASE_URL}sisonke-miya-cv.pdf`} download>
             Download CV <span aria-hidden="true">↓</span>
@@ -41,23 +42,23 @@ function AboutPage() {
       <div className="about-details">
         <div>
           <GlitchHeading as="h2">Approach</GlitchHeading>
-          <p>I clarify the audience and goal first, then choose the right mix of design and technology to make the idea clear, useful, and distinctive.</p>
+          <p>First: who is this for, and what should it help them do? Then we find the right mix of design and technology—and one detail people will remember.</p>
         </div>
         <div>
-          <GlitchHeading as="h2">Primary focus</GlitchHeading>
+          <GlitchHeading as="h2">What I make</GlitchHeading>
           <ul className="skill-list">
             <li>Visual identity and editorial design <span>Strategy, typography, art direction</span></li>
             <li>Web and mobile products <span>Interface design and development</span></li>
           </ul>
           <p className="about-secondary-services">
-            Also available for selected audio, moving-image, and application
-            systems work.
+            Also happy to get stuck into selected audio, moving-image, and
+            application systems projects.
           </p>
         </div>
       </div>
       <section className="about-tools" aria-labelledby="tools-heading">
         <p className="eyebrow"><span className="eyebrow-line" /> Tools in practice</p>
-        <GlitchHeading as="h2" id="tools-heading">My toolkit.</GlitchHeading>
+        <GlitchHeading as="h2" id="tools-heading">Tools of the trade.</GlitchHeading>
         <ul className="tool-list">
           <li><span>Affinity</span><span>Layout and graphic design</span></li>
           <li><span>Figma</span><span>Interface design and prototyping</span></li>

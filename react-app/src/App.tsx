@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Footer from './components/Footer';
 import AboutPage from './components/pages/AboutPage';
+import BriefPlayground from './components/pages/BriefPlayground';
 import ContactPage from './components/pages/ContactPage';
 import HomePage from './components/pages/HomePage';
 import WorkPage from './components/pages/WorkPage';
@@ -70,7 +71,7 @@ function App() {
             </div>
             <div className="splash-progress"><span /></div>
             <div className="splash-footer">
-              <p className="splash-caption">Design with intent. Built to work.</p>
+              <p className="splash-caption">Good ideas. Great type. Buttons that work.</p>
               <span className="splash-location">Johannesburg · South Africa</span>
             </div>
           </div>
@@ -83,6 +84,7 @@ function App() {
             <HomePage />
             <AboutPage />
             <WorkPage />
+            <BriefPlayground />
             <ContactPage />
           </main>
         </GlitchHeadingProvider>

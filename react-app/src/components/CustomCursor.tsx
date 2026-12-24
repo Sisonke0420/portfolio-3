@@ -51,15 +51,14 @@ function CustomCursor() {
       pointerY = event.clientY;
       const hoveredElement = document.elementFromPoint(pointerX, pointerY);
       const control = hoveredElement?.closest('a, button, input, textarea, select, [role="button"]');
-      const cursorLabel = control?.matches('.project-note-toggle') ? 'note'
-        : control?.matches('.carousel-arrow, .project-arrow') ? 'next'
-          : control?.matches('.project-image-trigger') ? 'zoom'
-            : control?.matches('.project-mood-filter') ? 'sort'
-              : control?.tagName === 'A' ? 'view'
-                : control ? 'go'
-                  : hoveredElement?.closest('.project-card, .about-card, .discipline-card, .tool-list li, .approach-principle')
-                    ? 'peek'
-                    : 'go';
+      const cursorLabel = control?.matches('.carousel-arrow') ? 'next'
+        : control?.matches('.project-image-trigger') ? 'peek'
+          : control?.matches('.project-mood-filter') ? 'sort'
+            : control?.tagName === 'A' ? 'view'
+              : control ? 'go'
+                : hoveredElement?.closest('.project-card, .about-card, .discipline-card, .tool-list li, .approach-principle')
+                  ? 'peek'
+                  : 'go';
       if (labelRef.current) labelRef.current.textContent = cursorLabel;
       document.body.classList.toggle(
         'cursor-over-interactive',

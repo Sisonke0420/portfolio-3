@@ -1,15 +1,24 @@
-import { useRef } from 'react';
-
 type ProjectImageProps = {
   src: string;
   alt: string;
   contained?: boolean;
   href?: string;
+  expanded?: boolean;
+  controls?: string;
+  onToggleDetails?: () => void;
+  onLoad?: (width: number, height: number) => void;
 };
 
-function ProjectImage({ src, alt, contained = false, href }: ProjectImageProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-
+function ProjectImage({
+  src,
+  alt,
+  contained = false,
+  href,
+  expanded = false,
+  controls,
+  onToggleDetails,
+  onLoad,
+}: ProjectImageProps) {
   if (href) {
     return (
       <a className="project-image-link" href={href} aria-label={`View project: ${alt}`}>
@@ -29,8 +38,10 @@ function ProjectImage({ src, alt, contained = false, href }: ProjectImageProps) 
       <button
         className="project-image-trigger"
         type="button"
-        aria-label={`View full image: ${alt}`}
-        onClick={() => dialogRef.current?.showModal()}
+        aria-label={`${expanded ? 'Hide' : 'Read'} the case study for ${alt}`}
+        aria-expanded={expanded}
+        aria-controls={controls}
+        onClick={onToggleDetails}
       >
         <img
           className={`project-art-image${contained ? ' project-art-image-contained' : ''}`}
@@ -38,29 +49,12 @@ function ProjectImage({ src, alt, contained = false, href }: ProjectImageProps) 
           alt={alt}
           loading="lazy"
           decoding="async"
+          onLoad={(event) => onLoad?.(
+            event.currentTarget.naturalWidth,
+            event.currentTarget.naturalHeight,
+          )}
         />
       </button>
-      <dialog
-        className="project-image-dialog"
-        ref={dialogRef}
-        aria-label={`Full-size image: ${alt}`}
-        onClick={(event) => {
-          // Clicking the backdrop closes the lightbox; clicks inside it leave the image open.
-          if (event.target === event.currentTarget) {
-            dialogRef.current?.close();
-          }
-        }}
-      >
-        <button
-          className="project-image-close"
-          type="button"
-          aria-label="Close full-size image"
-          onClick={() => dialogRef.current?.close()}
-        >
-          ×
-        </button>
-        <img src={src} alt={alt} loading="lazy" decoding="async" />
-      </dialog>
     </>
   );
 }

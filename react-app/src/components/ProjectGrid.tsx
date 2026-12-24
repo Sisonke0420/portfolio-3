@@ -4,39 +4,35 @@ import ProjectImage from './ProjectImage';
 import { designApproaches } from './designApproaches';
 import projects, { projectMoods, type Project, type ProjectMood } from './projects';
 
+function formatDuration(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = Math.floor(seconds % 60).toString().padStart(2, '0');
+  return `${minutes}:${remainingSeconds}`;
+}
+
 function ProjectCard({ project }: { project: Project }) {
-  const [noteOpen, setNoteOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [mediaDimensions, setMediaDimensions] = useState<{ width: number; height: number } | null>(null);
+  const [videoDuration, setVideoDuration] = useState<number | null>(null);
   const approach = designApproaches.find((item) => item.project.number === project.number);
-  const noteId = `project-note-${project.number}`;
   const detailsId = `project-details-${project.number}`;
   const externalLinkProps = project.externalUrl
     ? { target: '_blank', rel: 'noopener noreferrer', title: 'Opens in a new tab' }
     : {};
   const toggleDetails = () => setDetailsOpen((open) => !open);
-  async function shareProject() {
-    const shareUrl = project.externalUrl ?? `${window.location.origin}${window.location.pathname}#work`;
-    const shareData = {
-      title: project.title,
-      text: `${project.title} — ${project.category}`,
-      url: shareUrl,
-    };
-
-    if (navigator.share) {
-      await navigator.share(shareData).catch(() => undefined);
-      return;
-    }
-    await navigator.clipboard?.writeText(shareUrl).catch(() => undefined);
-  }
 
   return (
-    <article className={`project-card${detailsOpen ? ' is-details-open' : ''}${noteOpen ? ' is-note-open' : ''}`}>
+    <article className="project-card">
       <div className={`project-art ${project.image || project.video ? 'project-art-image-slide' : project.className}`}>
         {project.image ? (
           <ProjectImage
             src={project.image}
             alt={project.imageAlt ?? `${project.title} project artwork`}
             contained={project.containImage}
+            expanded={detailsOpen}
+            controls={detailsId}
+            onToggleDetails={toggleDetails}
+            onLoad={(width, height) => setMediaDimensions({ width, height })}
           />
         ) : project.externalUrl ? (
           <a
@@ -66,6 +62,13 @@ function ProjectCard({ project }: { project: Project }) {
             preload="none"
             playsInline
             aria-label={`${project.title} video`}
+            aria-describedby={detailsOpen ? detailsId : undefined}
+            onClick={() => setDetailsOpen(true)}
+            onLoadedMetadata={(event) => {
+              const { videoWidth, videoHeight, duration } = event.currentTarget;
+              setMediaDimensions({ width: videoWidth, height: videoHeight });
+              if (Number.isFinite(duration)) setVideoDuration(duration);
+            }}
           />
         ) : (
           <>
@@ -82,29 +85,10 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
       <div className="project-meta">
         <div>
-          <h3>
-            <button
-              className="project-title-toggle"
-              type="button"
-              aria-expanded={detailsOpen}
-              aria-controls={detailsId}
-              onClick={toggleDetails}
-            >
-              {project.title}
-            </button>
-          </h3>
+          <h3>{project.title}</h3>
           <p>{project.category}</p>
         </div>
-        <button
-          className="project-share"
-          type="button"
-          onClick={shareProject}
-          aria-label={`Share ${project.title}`}
-          title="Share project"
-        >
-          <span aria-hidden="true">↗</span>
-        </button>
-        {project.externalUrl ? (
+        {project.externalUrl && (
           <a
             className="project-arrow"
             href={project.externalUrl}
@@ -113,17 +97,6 @@ function ProjectCard({ project }: { project: Project }) {
           >
             <ArrowIcon diagonal />
           </a>
-        ) : (
-          <button
-            className="project-arrow project-details-toggle"
-            type="button"
-            aria-label={`${detailsOpen ? 'Hide' : 'Read'} the ${project.title} case study`}
-            aria-expanded={detailsOpen}
-            aria-controls={detailsId}
-            onClick={toggleDetails}
-          >
-            <ArrowIcon diagonal />
-          </button>
         )}
       </div>
       <p className="project-summary">{project.summary}</p>
@@ -135,8 +108,25 @@ function ProjectCard({ project }: { project: Project }) {
         hidden={!detailsOpen}
       >
         <p className="project-case-study-category">{project.category}</p>
-        <h4>Details</h4>
+        <h4>The thinking</h4>
         <p>{project.detail}</p>
+        {(project.image || project.video) && (
+          <div className="project-media-facts">
+            <h5>Specs, for the curious</h5>
+            <dl>
+              <div><dt>Format</dt><dd>{project.image ? 'Image' : 'Video'}</dd></div>
+              {mediaDimensions && (
+                <div>
+                  <dt>Dimensions</dt>
+                  <dd>{mediaDimensions.width} × {mediaDimensions.height}px</dd>
+                </div>
+              )}
+              {videoDuration !== null && (
+                <div><dt>Duration</dt><dd>{formatDuration(videoDuration)}</dd></div>
+              )}
+            </dl>
+          </div>
+        )}
         {approach && (
           <section className="project-approach-inline" aria-label="Design approach">
             <h4>{approach.title}</h4>
@@ -153,32 +143,8 @@ function ProjectCard({ project }: { project: Project }) {
             </ul>
           </section>
         )}
-        {project.gallery && (
-          <div className="project-detail-gallery">
-            <h4 className="project-detail-gallery-heading">Gallery</h4>
-            {project.gallery.map((media, index) => (
-              <figure className="project-detail-gallery-item" key={`${media.src}-${index}`}>
-                {media.type === 'image' ? (
-                  <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
-                ) : (
-                  <video src={media.src} controls preload="none" playsInline aria-label={media.alt} />
-                )}
-                <figcaption>{media.alt}</figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
       </div>
-      <button
-        className="project-note-toggle"
-        type="button"
-        aria-expanded={noteOpen}
-        aria-controls={noteId}
-        onClick={() => setNoteOpen((open) => !open)}
-      >
-        {noteOpen ? 'Hide the tiny process note' : 'A tiny process note'}
-      </button>
-      <p className="project-fun-note" id={noteId}>{project.funNote}</p>
+      <p className="project-fun-note">{project.funNote}</p>
     </article>
   );
 }

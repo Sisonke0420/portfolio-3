@@ -5,23 +5,23 @@ import ProjectGrid from '../ProjectGrid';
 function WorkPage() {
   return (
     <section className="inner-page page-shell work-page" id="work">
-      <p className="eyebrow"><span className="eyebrow-line" /> <GlitchSlogan messages={['Portfolio · 2022—2026', 'Proof of curiosity · 2022—2026', 'A selection of solved puzzles']} /></p>
+      <p className="eyebrow"><span className="eyebrow-line" /> <GlitchSlogan messages={['Work, not just screenshots · 2022—2026', 'A few good projects · 2022—2026', 'Proof that curiosity pays']} /></p>
       <div className="work-heading">
-        <GlitchHeading as="h2" className="page-title">Selected<br /><span className="serif-word">work.</span></GlitchHeading>
-        <p>Identity, image-making, motion, and digital experiences—each built around a clear idea and a point of view.</p>
+        <GlitchHeading as="h2" className="page-title">The good<br /><span className="serif-word">stuff.</span></GlitchHeading>
+        <p>Identities with a point of view, images with a little plot, and digital experiences that know where the buttons go.</p>
       </div>
       <p className="work-introduction">
-        Browse identity and typography, image studies, photography, motion,
-        and web projects. Open a case study to see the thinking, or visit a
-        live website to experience the finished work.
+        Take a look around: type, images, motion, and websites. Tap a visual
+        to peek behind the curtain, or follow a live link to see a project out
+        in the wild.
       </p>
       <ProjectGrid />
       <div className="work-closing-copy">
-        <p className="eyebrow"><span className="eyebrow-line" /> Start with the brief</p>
+        <p className="eyebrow"><span className="eyebrow-line" /> Got a good what-if?</p>
         <p>
-          Whether the brief is for a single visual asset or a connected digital
-          product, start with what it needs to do, who it is for, and when it
-          needs to launch.
+          Big launch, tiny asset, or an idea scribbled on the back of a
+          receipt? Start with who it is for, what it needs to do, and when it
+          needs to be out in the world.
         </p>
       </div>
     </section>

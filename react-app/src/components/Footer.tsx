@@ -22,7 +22,7 @@ function Footer() {
   return (
     <footer className="site-footer page-shell">
       <Wordmark href="#home" />
-      <p>Visual identity · Editorial design · Digital products</p>
+      <p>Good type · Clear ideas · Digital things that work</p>
       <div className="footer-studio-status" aria-label={`Johannesburg studio time ${studioTime}`}>
         <span className="footer-status-dot" aria-hidden="true" />
         <span>JHB {studioTime}</span>

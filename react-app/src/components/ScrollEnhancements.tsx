@@ -53,13 +53,17 @@ function ScrollEnhancements() {
     window.addEventListener('pointerout', handlePointerOut, { passive: true });
 
     const revealItems = document.querySelectorAll(
-      '.home-page section, .about-page .about-layout, .about-page .about-details, .about-tools > .eyebrow, .about-tools > h2, .about-page .tool-list li, .work-page .work-heading, .work-page .work-introduction, .work-page .project-mood-browser, .work-page .project-card, .work-page .work-closing-copy, .contact-page .contact-content, .contact-page .contact-footer',
+      '.home-page section, .brief-playground, .about-page .about-layout, .about-page .about-details, .about-tools > .eyebrow, .about-tools > h2, .about-page .tool-list li, .work-page .work-heading, .work-page .work-introduction, .work-page .project-mood-browser, .work-page .project-card, .work-page .work-closing-copy, .contact-page .contact-content, .contact-page .contact-footer',
     );
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-in-view');
+            if (entry.target.matches('.work-page .project-card')) {
+              entry.target.setAttribute('data-in-view', 'true');
+            } else {
+              entry.target.classList.add('is-in-view');
+            }
             revealObserver.unobserve(entry.target);
           }
         });
