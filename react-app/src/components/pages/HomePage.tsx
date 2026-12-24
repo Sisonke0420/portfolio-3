@@ -2,7 +2,7 @@ import { useState } from 'react';
 import ArrowIcon from '../ArrowIcon';
 import { GlitchHeading } from '../GlitchHeading';
 import GlitchSlogan from '../GlitchSlogan';
-import heroProjectImage from '../../assets/Images/geometric-instagram-453-portrait-1080x1350.png';
+import heroProjectImage from '../../assets/optimized/geometric-instagram-453-portrait-1080x1350.webp';
 
 const briefProjects = ['a neighborhood café', 'a tiny culture festival', 'a clever new app', 'a very ambitious bookshop', 'a community art space'];
 const briefAudiences = ['curious first-timers', 'people with very full calendars', 'the happily hard-to-impress', 'locals who know all the shortcuts'];

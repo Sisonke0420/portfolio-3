@@ -1,6 +1,6 @@
 import { GlitchHeading } from '../GlitchHeading';
 import GlitchSlogan from '../GlitchSlogan';
-import portraitImage from '../../assets/Images/Image of me.jpg';
+import portraitImage from '../../assets/optimized/Image of me.webp';
 
 function AboutPage() {
   return (
@@ -29,6 +29,9 @@ function AboutPage() {
             I use AI for research and exploration, not as a substitute for
             judgment, purpose, or checking the work.
           </p>
+          <a className="button button-dark about-cv-link" href={`${import.meta.env.BASE_URL}sisonke-miya-cv.pdf`} download>
+            Download CV <span aria-hidden="true">↓</span>
+          </a>
         </div>
         <div className="about-card">
           <img className="about-portrait" src={portraitImage} alt="Portrait of Sisonke Miya" loading="lazy" decoding="async" />

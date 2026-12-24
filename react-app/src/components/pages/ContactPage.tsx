@@ -3,9 +3,35 @@ import ArrowIcon from '../ArrowIcon';
 import { GlitchHeading } from '../GlitchHeading';
 import GlitchSlogan from '../GlitchSlogan';
 
+const formspreeId = import.meta.env.VITE_FORMSPREE_FORM_ID?.trim();
+if (formspreeId && !/^[A-Za-z0-9_-]+$/.test(formspreeId)) {
+  throw new Error('VITE_FORMSPREE_FORM_ID must contain only letters, numbers, underscores, or hyphens.');
+}
+
+function getBookingUrl(value: string | undefined): string | undefined {
+  if (!value?.trim()) return undefined;
+
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error('VITE_BOOKING_URL must be a valid HTTPS URL.');
+  }
+
+  if (url.protocol !== 'https:') {
+    throw new Error('VITE_BOOKING_URL must use HTTPS.');
+  }
+  return url.href;
+}
+
+const bookingUrl = getBookingUrl(import.meta.env.VITE_BOOKING_URL);
+
 function ContactPage() {
   const [customBudget, setCustomBudget] = useState(false);
   const [copyStatus, setCopyStatus] = useState('');
+  const [submitStatus, setSubmitStatus] = useState('');
+  const [submitError, setSubmitError] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const emailAddress = '0420nathi@gmail.com';
 
   async function copyEmailAddress() {
@@ -22,9 +48,10 @@ function ContactPage() {
     }
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const service = formData.get('service');
     const selectedBudget = formData.get('budget');
     const budget = selectedBudget === 'custom'
@@ -41,15 +68,41 @@ function ContactPage() {
       'Project overview:',
       formData.get('project'),
     ].join('\n');
-    // Compose the enquiry in the visitor's email app; this form does not send data to a server.
-    window.location.href = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    if (!formspreeId) {
+      window.location.href = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitStatus('');
+    setSubmitError(false);
+    try {
+      const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      });
+      if (!response.ok) {
+        setSubmitError(true);
+        setSubmitStatus(`The enquiry could not be sent (HTTP ${response.status}). Please email ${emailAddress} instead.`);
+        return;
+      }
+      setSubmitStatus('Thanks - your enquiry was sent successfully.');
+    } catch (error) {
+      setSubmitError(true);
+      const reason = error instanceof Error ? ` (${error.message})` : '';
+      setSubmitStatus(`Could not reach the contact service${reason}. Please email ${emailAddress} instead.`);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
     <section className="inner-page page-shell contact-page" id="contact">
       <p className="eyebrow"><span className="eyebrow-line" /> <GlitchSlogan messages={['Hello, interesting person', 'Well hello, good idea', 'A project is plotting something']} /></p>
       <div className="contact-content">
-        <div>
+        <div className="contact-main">
           <GlitchHeading as="h2" className="page-title">Have a good idea?<br /><span className="serif-word">Let’s give it a go.</span></GlitchHeading>
           <p className="large-copy">For visual identity, editorial design, web or mobile, audio, moving image, or application systems, tell me what you’re making and what a good result looks like.</p>
           <p className="contact-aside">A rough brief is welcome. So is a first draft. They can both arrive in their comfortable clothes.</p>
@@ -62,7 +115,12 @@ function ContactPage() {
             </button>
             <span className="contact-copy-status" role="status">{copyStatus}</span>
           </div>
-          <form className="contact-form" onSubmit={handleSubmit}>
+          {bookingUrl && (
+            <a className="text-link contact-booking-link" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+              Book an introductory call <ArrowIcon diagonal />
+            </a>
+          )}
+          <form className="contact-form" onSubmit={handleSubmit} aria-busy={isSubmitting}>
             <label>
               Your name
               <input autoComplete="name" name="name" required />
@@ -128,10 +186,15 @@ function ContactPage() {
               Tell me about the project
               <textarea name="project" required rows={5} placeholder="What are you making, who is it for, and what would a good result look like?" />
             </label>
-            <button className="button button-dark" type="submit">
-              Open the email <ArrowIcon />
+            <button className="button button-dark" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Sending...' : formspreeId ? 'Send enquiry' : 'Open the email'} <ArrowIcon />
             </button>
-            <p className="contact-form-note">Your email app will open with everything filled in. You still get to press send; I’m not that confident.</p>
+            <p className="contact-form-note">
+              {formspreeId
+                ? 'Your enquiry is sent securely through Formspree. Your details are not stored on this website.'
+                : 'Your email app opens with your enquiry drafted. Add a Formspree form ID to enable direct sending.'}
+            </p>
+            <p className="contact-submit-status" role={submitError ? 'alert' : 'status'}>{submitStatus}</p>
           </form>
           <div className="contact-guidance">
             <p className="eyebrow"><span className="eyebrow-line" /> Helpful project details</p>
@@ -143,6 +206,29 @@ function ContactPage() {
             </p>
           </div>
         </div>
+        <aside className="contact-location" aria-label="Studio location">
+          <p className="eyebrow"><span className="eyebrow-line" /> Johannesburg studio</p>
+          <div className="contact-map">
+            <iframe
+              title="Map of Johannesburg, South Africa"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=27.9260%2C-26.2868%2C28.1705%2C-26.1215&amp;layer=mapnik&amp;marker=-26.2041%2C28.0473"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+          <div className="contact-location-copy">
+            <strong>Johannesburg, South Africa</strong>
+            <span>UTC+02:00 · Working worldwide</span>
+            <a
+              className="text-link"
+              href="https://www.openstreetmap.org/?mlat=-26.2041&amp;mlon=28.0473#map=12/-26.2041/28.0473"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open map <ArrowIcon diagonal />
+            </a>
+          </div>
+        </aside>
       </div>
       <div className="contact-footer">
         <span>Johannesburg, GP</span>

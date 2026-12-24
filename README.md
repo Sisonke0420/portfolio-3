@@ -66,7 +66,12 @@ npm run preview
 
 - The app uses Vite’s base path handling for deployment environments.
 - The work page includes external live project links and preview cards.
-- The contact form is intentionally client-side and opens a mail draft instead of sending data to a server.
+- The contact form uses Formspree when `VITE_FORMSPREE_FORM_ID` is configured; otherwise it opens a prefilled email draft.
+- An optional `VITE_BOOKING_URL` adds a scheduling link. Set both variables in the deployment environment or a local `react-app/.env.local` file (copy `react-app/.env.example`); the booking URL must use HTTPS.
+- The Formspree form ID is public client-side configuration, not a secret. Do not place private API keys in `VITE_*` variables.
+- Production builds optimize the portfolio images and videos and generate the CV PDF from the supplied resume details.
+- The public CV omits the reference’s phone number; references are listed as available on request.
+- Testimonials and project outcomes are not included until approved quotes and verified outcome details are supplied.
 
 ## Deployment
 

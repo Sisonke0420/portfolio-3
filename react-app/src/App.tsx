@@ -10,6 +10,7 @@ import { InteractionSoundsProvider } from './components/InteractionSounds';
 import RubiksCube from './components/RubiksCube';
 import ScrollEnhancements from './components/ScrollEnhancements';
 import ScrambleDecode from './components/ScrambleDecode';
+import SiteHeader from './components/SiteHeader';
 import './App.css';
 
 function App() {
@@ -77,6 +78,7 @@ function App() {
       )}
       <div className="site">
         <GlitchHeadingProvider>
+          <SiteHeader />
           <main id="main-content" tabIndex={-1}>
             <HomePage />
             <AboutPage />

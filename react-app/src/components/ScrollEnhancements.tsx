@@ -1,13 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import ScrollCharacter from './ScrollCharacter';
+import { useEffect, useState } from 'react';
 
 function ScrollEnhancements() {
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const characterRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let progressFrame: number | null = null;
 
     function updateScrollProgress() {
@@ -15,26 +12,6 @@ function ScrollEnhancements() {
       const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
       root.style.setProperty('--scroll-progress', `${Math.min(1, Math.max(0, progress)) * 100}%`);
       setShowBackToTop(window.scrollY > 700);
-      if (characterRef.current) {
-        if (!prefersReducedMotion) {
-          characterRef.current.style.setProperty(
-            '--character-turn',
-            `${((progress - 0.5) * 36).toFixed(2)}deg`,
-          );
-          characterRef.current.style.setProperty(
-            '--character-tilt',
-            `${(Math.sin(progress * Math.PI * 4) * 9).toFixed(2)}deg`,
-          );
-          characterRef.current.style.setProperty(
-            '--character-float',
-            `${(Math.sin(progress * Math.PI * 6) * 12).toFixed(2)}px`,
-          );
-          characterRef.current.style.setProperty(
-            '--character-wave',
-            `${(Math.sin(progress * Math.PI * 10) * 24).toFixed(2)}deg`,
-          );
-        }
-      }
       progressFrame = null;
     }
 
@@ -120,7 +97,6 @@ function ScrollEnhancements() {
       >
         <span aria-hidden="true">↑</span>
       </button>
-      <ScrollCharacter ref={characterRef} />
     </>
   );
 }

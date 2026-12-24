@@ -14,6 +14,20 @@ function ProjectCard({ project }: { project: Project }) {
     ? { target: '_blank', rel: 'noopener noreferrer', title: 'Opens in a new tab' }
     : {};
   const toggleDetails = () => setDetailsOpen((open) => !open);
+  async function shareProject() {
+    const shareUrl = project.externalUrl ?? `${window.location.origin}${window.location.pathname}#work`;
+    const shareData = {
+      title: project.title,
+      text: `${project.title} — ${project.category}`,
+      url: shareUrl,
+    };
+
+    if (navigator.share) {
+      await navigator.share(shareData).catch(() => undefined);
+      return;
+    }
+    await navigator.clipboard?.writeText(shareUrl).catch(() => undefined);
+  }
 
   return (
     <article className={`project-card${detailsOpen ? ' is-details-open' : ''}${noteOpen ? ' is-note-open' : ''}`}>
@@ -72,22 +86,27 @@ function ProjectCard({ project }: { project: Project }) {
       <div className="project-meta">
         <div>
           <h3>
-            {project.externalUrl ? (
-              <a href={project.externalUrl} {...externalLinkProps}>{project.title}</a>
-            ) : (
-              <button
-                className="project-title-toggle"
-                type="button"
-                aria-expanded={detailsOpen}
-                aria-controls={detailsId}
-                onClick={toggleDetails}
-              >
-                {project.title}
-              </button>
-            )}
+            <button
+              className="project-title-toggle"
+              type="button"
+              aria-expanded={detailsOpen}
+              aria-controls={detailsId}
+              onClick={toggleDetails}
+            >
+              {project.title}
+            </button>
           </h3>
           <p>{project.category}</p>
         </div>
+        <button
+          className="project-share"
+          type="button"
+          onClick={shareProject}
+          aria-label={`Share ${project.title}`}
+          title="Share project"
+        >
+          <span aria-hidden="true">↗</span>
+        </button>
         {project.externalUrl ? (
           <a
             className="project-arrow"
@@ -111,13 +130,22 @@ function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
       <p className="project-summary">{project.summary}</p>
-      <div className="project-inline-details" id={detailsId} hidden={!detailsOpen}>
+      <div
+        className="project-inline-details"
+        id={detailsId}
+        role="region"
+        aria-label={`Case study: ${project.title}`}
+        hidden={!detailsOpen}
+      >
+        <p className="project-case-study-category">{project.category}</p>
+        <h4>Project details</h4>
         <p>{project.detail}</p>
         {approach && (
-          <div className="project-approach-inline">
-            <p className="eyebrow">{approach.title}</p>
+          <section className="project-approach-inline" aria-label="Design approach">
+            <h4>{approach.title}</h4>
             <p>{approach.introduction}</p>
             <p>{approach.approach}</p>
+            <h5>Design principles</h5>
             <ul>
               {approach.principles.map((principle) => (
                 <li key={principle.title}>
@@ -126,10 +154,24 @@ function ProjectCard({ project }: { project: Project }) {
                 </li>
               ))}
             </ul>
-          </div>
+          </section>
+        )}
+        {project.video && (
+          <figure className="project-featured-video">
+            <video
+              src={project.video}
+              poster={project.videoPoster}
+              controls
+              preload="none"
+              playsInline
+              aria-label={`${project.title} video`}
+            />
+            <figcaption>{project.title} preview</figcaption>
+          </figure>
         )}
         {project.gallery && (
           <div className="project-detail-gallery">
+            <h4 className="project-detail-gallery-heading">Selected images and motion</h4>
             {project.gallery.map((media, index) => (
               <figure className="project-detail-gallery-item" key={`${media.src}-${index}`}>
                 {media.type === 'image' ? (

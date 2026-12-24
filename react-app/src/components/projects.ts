@@ -1,22 +1,23 @@
-import modularIdentityImage from '../assets/Images/0d2eeed4-8e54-4d5f-8394-f5e6c3280559.webp';
-import textureTypographyImage from '../assets/Images/4799207a-d610-441a-bc74-e4edb7ed227b.webp';
-import awardsPosterImage from '../assets/Images/99efc472-09d3-4a03-acbb-d9f7c7615ab7.webp';
-import noSmokingImage from '../assets/Images/01a15b08-b66a-7fbe-819c-e0ad405f3b3f.webp';
-import paintedPortraitImage from '../assets/Images/04a0ec95-7447-4893-a697-cf3f58b3bb51.webp';
-import inkTextureImage from '../assets/Images/5b80e615-dfbc-4c9e-826b-13588fc8aba7.webp';
-import architecturalPortraitImage from '../assets/Images/8c981edd-32ad-4674-a947-67f8f80858f1.webp';
-import flightPathImage from '../assets/Images/cosmos_14191520.webp';
-import geometricPortraitImage from '../assets/Images/geometric-instagram-453-portrait-1080x1350.png';
-import geometricSquareImage from '../assets/Images/geometric-instagram-854-square-1080x1080.png';
-import geometricStudyImage from '../assets/Images/geometric-instagram-872-square-1080x1080.png';
-import geometricArchitectureImage from '../assets/Images/geometric-instagram-905-portrait-1080x1350.png';
-import motion147 from '../assets/Images/geometric-instagram-147-portrait-1080x1350.mp4';
-import motion251 from '../assets/Images/geometric-instagram-251-story-1080x1920.mp4';
-import motion300 from '../assets/Images/geometric-instagram-300-portrait-1080x1350.mp4';
-import motion601 from '../assets/Images/geometric-instagram-601-portrait-1080x1350.mp4';
-import motion854 from '../assets/Images/geometric-instagram-854-story-1080x1920.mp4';
-import motion774 from '../assets/Images/geometric-x-774-portrait-720x900.mp4';
-import portfolioFilm from '../assets/Images/portfolio video.mp4';
+import modularIdentityImage from '../assets/optimized/0d2eeed4-8e54-4d5f-8394-f5e6c3280559.webp';
+import textureTypographyImage from '../assets/optimized/4799207a-d610-441a-bc74-e4edb7ed227b.webp';
+import awardsPosterImage from '../assets/optimized/99efc472-09d3-4a03-acbb-d9f7c7615ab7.webp';
+import noSmokingImage from '../assets/optimized/01a15b08-b66a-7fbe-819c-e0ad405f3b3f.webp';
+import paintedPortraitImage from '../assets/optimized/04a0ec95-7447-4893-a697-cf3f58b3bb51.webp';
+import inkTextureImage from '../assets/optimized/5b80e615-dfbc-4c9e-826b-13588fc8aba7.webp';
+import architecturalPortraitImage from '../assets/optimized/8c981edd-32ad-4674-a947-67f8f80858f1.webp';
+import flightPathImage from '../assets/optimized/cosmos_14191520.webp';
+import geometricPortraitImage from '../assets/optimized/geometric-instagram-453-portrait-1080x1350.webp';
+import geometricSquareImage from '../assets/optimized/geometric-instagram-854-square-1080x1080.webp';
+import geometricStudyImage from '../assets/optimized/geometric-instagram-872-square-1080x1080.webp';
+import geometricArchitectureImage from '../assets/optimized/geometric-instagram-905-portrait-1080x1350.webp';
+import motion147 from '../assets/optimized/geometric-instagram-147-portrait-1080x1350.mp4';
+import motion251 from '../assets/optimized/geometric-instagram-251-story-1080x1920.mp4';
+import motion300 from '../assets/optimized/geometric-instagram-300-portrait-1080x1350.mp4';
+import motion601 from '../assets/optimized/geometric-instagram-601-portrait-1080x1350.mp4';
+import motion854 from '../assets/optimized/geometric-instagram-854-story-1080x1920.mp4';
+import motion774 from '../assets/optimized/geometric-x-774-portrait-720x900.mp4';
+import portfolioFilm from '../assets/optimized/portfolio-film.mp4';
+import portfolioFilmPoster from '../assets/optimized/geometric-instagram-453-portrait-1080x1350.webp';
 export type ProjectMedia = {
   type: 'image' | 'video';
   src: string;
@@ -39,6 +40,7 @@ export type Project = {
   imageAlt?: string;
   containImage?: boolean;
   video?: string;
+  videoPoster?: string;
   gallery?: ProjectMedia[];
   externalUrl?: string;
   previewTheme?: 'storefront' | 'rescue';
@@ -228,11 +230,12 @@ const projects: Project[] = [
     mark: '',
     description: '',
     summary: 'A short-form portfolio film bringing selected visual work together in a moving-image format.',
-    detail: 'The film plays silently on a loop, with controls available to pause or adjust playback.',
+    detail: 'Play the portfolio film using the video controls. It loads only after opening this case study.',
     funNote: 'A portfolio, with a play button.',
     annotation: 'Work, in motion.',
     moods: ['loud', 'useful'],
     video: portfolioFilm,
+    videoPoster: portfolioFilmPoster,
   },
   {
     number: '11',
