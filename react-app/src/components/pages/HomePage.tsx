@@ -4,10 +4,10 @@ import { GlitchHeading } from '../GlitchHeading';
 import GlitchSlogan from '../GlitchSlogan';
 import heroProjectImage from '../../assets/optimized/geometric-instagram-453-portrait-1080x1350.webp';
 
-const briefProjects = ['a neighborhood café', 'a tiny culture festival', 'a clever new app', 'a very ambitious bookshop', 'a community art space'];
-const briefAudiences = ['curious first-timers', 'people with very full calendars', 'the happily hard-to-impress', 'locals who know all the shortcuts'];
+const briefProjects = ['a neighbourhood café', 'a tiny culture festival', 'a clever new app', 'a very ambitious bookshop', 'a community art space'];
+const briefAudiences = ['curious first-timers', 'people with very full calendars', 'people who are hard to impress', 'locals who know all the shortcuts'];
 const briefMoods = ['warm and a little unexpected', 'bold enough to be remembered', 'calm, clear, and quietly confident', 'like a Sunday with absolutely no emails'];
-const briefTwists = ['with a tiny hint of mischief', 'without adding another app', 'that still works on a very small screen', 'using one color less than expected'];
+const briefTwists = ['a hint of mischief', 'no extra apps', 'a very small screen', 'one fewer colour than expected'];
 const briefFirstMoves = [
   'Start with one confident typeface and let it do some heavy lifting.',
   'Find the small detail people will want to point out to a friend.',
@@ -20,6 +20,10 @@ type CreativeDirection = {
   firstMove: string;
 };
 
+function buildPrompt(project: string, audience: string, mood: string, twist: string) {
+  return `Create a look and feel for ${project}, designed for ${audience}. Aim for something ${mood}; work within this constraint: ${twist}.`;
+}
+
 function HomePage() {
   const [project, setProject] = useState(briefProjects[0]);
   const [audience, setAudience] = useState(briefAudiences[0]);
@@ -30,7 +34,7 @@ function HomePage() {
 
   function createDirection() {
     setCreativeDirection({
-      prompt: `Give ${project}, made for ${audience}, a look and feel that is ${mood} — and make it work ${twist}.`,
+      prompt: buildPrompt(project, audience, mood, twist),
       firstMove: briefFirstMoves[Math.floor(Math.random() * briefFirstMoves.length)],
     });
     setCopyStatus('');
@@ -46,7 +50,7 @@ function HomePage() {
     setMood(surpriseMood);
     setTwist(surpriseTwist);
     setCreativeDirection({
-      prompt: `Give ${surpriseProject}, made for ${surpriseAudience}, a look and feel that is ${surpriseMood} — and make it work ${surpriseTwist}.`,
+      prompt: buildPrompt(surpriseProject, surpriseAudience, surpriseMood, surpriseTwist),
       firstMove: briefFirstMoves[Math.floor(Math.random() * briefFirstMoves.length)],
     });
     setCopyStatus('');
@@ -155,8 +159,8 @@ function HomePage() {
             <p className="discipline-number">02 / GIVE IT A POINT OF VIEW</p>
             <h3>Make the identity recognisable.</h3>
             <p>
-              Type, imagery, and color form a recognizable system that feels
-              consistent across touchpoints without losing its personality.
+              Typography, imagery, and colour create a recognisable system
+              that feels consistent across touchpoints without losing its personality.
             </p>
           </article>
           <article>

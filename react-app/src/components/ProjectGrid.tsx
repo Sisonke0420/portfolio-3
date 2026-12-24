@@ -58,18 +58,15 @@ function ProjectCard({ project }: { project: Project }) {
             <span className="website-preview-decoration" aria-hidden="true" />
           </a>
         ) : project.video ? (
-          <button
-            className="project-art-video-link project-video-teaser"
-            type="button"
-            aria-label={`Open case study: ${project.title}`}
-            aria-expanded={detailsOpen}
-            aria-controls={detailsId}
-            onClick={toggleDetails}
-          >
-            <span>Moving image</span>
-            <strong>{project.title}</strong>
-            <span className="project-video-teaser-action">Open case study <ArrowIcon diagonal /></span>
-          </button>
+          <video
+            className="project-video-player"
+            src={project.video}
+            poster={project.videoPoster}
+            controls
+            preload="none"
+            playsInline
+            aria-label={`${project.title} video`}
+          />
         ) : (
           <>
             <span className="project-art-mark">
@@ -112,7 +109,7 @@ function ProjectCard({ project }: { project: Project }) {
             className="project-arrow"
             href={project.externalUrl}
             {...externalLinkProps}
-            aria-label={`Visit the ${project.title} website (opens in a new tab)`}
+            aria-label={`Visit ${project.title} (opens in a new tab)`}
           >
             <ArrowIcon diagonal />
           </a>
@@ -155,19 +152,6 @@ function ProjectCard({ project }: { project: Project }) {
               ))}
             </ul>
           </section>
-        )}
-        {project.video && (
-          <figure className="project-featured-video">
-            <video
-              src={project.video}
-              poster={project.videoPoster}
-              controls
-              preload="none"
-              playsInline
-              aria-label={`${project.title} video`}
-            />
-            <figcaption>{project.title} preview</figcaption>
-          </figure>
         )}
         {project.gallery && (
           <div className="project-detail-gallery">

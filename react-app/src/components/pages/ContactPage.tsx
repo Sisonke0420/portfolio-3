@@ -88,7 +88,7 @@ function ContactPage() {
         setSubmitStatus(`The enquiry could not be sent (HTTP ${response.status}). Please email ${emailAddress} instead.`);
         return;
       }
-      setSubmitStatus('Thanks - your enquiry was sent successfully.');
+      setSubmitStatus('Thanks — your enquiry has been sent.');
     } catch (error) {
       setSubmitError(true);
       const reason = error instanceof Error ? ` (${error.message})` : '';
@@ -104,8 +104,8 @@ function ContactPage() {
       <div className="contact-content">
         <div className="contact-main">
           <GlitchHeading as="h2" className="page-title">Have a good idea?<br /><span className="serif-word">Let’s give it a go.</span></GlitchHeading>
-          <p className="large-copy">For visual identity, editorial design, web or mobile, audio, moving image, or application systems, tell me what you’re making and what a good result looks like.</p>
-          <p className="contact-aside">A rough brief is welcome. So is a first draft. They can both arrive in their comfortable clothes.</p>
+          <p className="large-copy">For visual identity, editorial design, web and mobile, audio, moving image, or application systems, tell me what you’re making and what a good result would look like.</p>
+          <p className="contact-aside">A rough brief is welcome. So is an early draft—no need to dress it up.</p>
           <div className="contact-email-actions">
             <a className="contact-email" href={`mailto:${emailAddress}`}>
               {emailAddress} <ArrowIcon diagonal />
@@ -187,22 +187,22 @@ function ContactPage() {
               <textarea name="project" required rows={5} placeholder="What are you making, who is it for, and what would a good result look like?" />
             </label>
             <button className="button button-dark" type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Sending...' : formspreeId ? 'Send enquiry' : 'Open the email'} <ArrowIcon />
+              {isSubmitting ? 'Sending…' : formspreeId ? 'Send enquiry' : 'Open email app'} <ArrowIcon />
             </button>
             <p className="contact-form-note">
               {formspreeId
-                ? 'Your enquiry is sent securely through Formspree. Your details are not stored on this website.'
-                : 'Your email app opens with your enquiry drafted. Add a Formspree form ID to enable direct sending.'}
+                ? 'Your enquiry is sent through Formspree. Your details are not stored on this website.'
+                : 'Your email app will open with a draft ready to send. Add a Formspree form ID to enable direct sending.'}
             </p>
             <p className="contact-submit-status" role={submitError ? 'alert' : 'status'}>{submitStatus}</p>
           </form>
           <div className="contact-guidance">
             <p className="eyebrow"><span className="eyebrow-line" /> Helpful project details</p>
             <p>
-              A useful starting point: what the project is, who it is for,
+              A useful starting point is what the project is, who it is for,
               what you need made, and when you hope to launch. A budget range
-              helps shape a realistic scope. If some details are still
-              mysterious, “not sure yet” is a perfectly good answer.
+              helps shape a realistic scope. If some details are still unclear,
+              “not sure yet” is a perfectly good answer.
             </p>
           </div>
         </div>
@@ -231,7 +231,7 @@ function ContactPage() {
         </aside>
       </div>
       <div className="contact-footer">
-        <span>Johannesburg, GP</span>
+        <span>Johannesburg, Gauteng</span>
         <a href="https://github.com/Sisonke0420" target="_blank" rel="noopener noreferrer">GitHub <ArrowIcon diagonal /></a>
       </div>
     </section>

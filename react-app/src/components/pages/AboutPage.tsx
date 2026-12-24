@@ -26,8 +26,8 @@ function AboutPage() {
             practical system people can understand, use, and keep building on.
           </p>
           <p className="about-ai-copy">
-            I use AI for research and exploration, not as a substitute for
-            judgment, purpose, or checking the work.
+            I use AI to support research and exploration—not to replace human
+            judgement or careful review.
           </p>
           <a className="button button-dark about-cv-link" href={`${import.meta.env.BASE_URL}sisonke-miya-cv.pdf`} download>
             Download CV <span aria-hidden="true">↓</span>
