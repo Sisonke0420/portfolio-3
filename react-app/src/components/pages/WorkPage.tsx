@@ -7,7 +7,7 @@ function WorkPage() {
     <section className="inner-page page-shell work-page" id="work">
       <p className="eyebrow"><span className="eyebrow-line" /> <GlitchSlogan messages={['Portfolio · 2022—2026', 'Proof of curiosity · 2022—2026', 'A selection of solved puzzles']} /></p>
       <div className="work-heading">
-        <GlitchHeading as="h2" className="page-title">Ideas, shaped<br />with <span className="serif-word">purpose.</span></GlitchHeading>
+        <GlitchHeading as="h2" className="page-title">Selected<br /><span className="serif-word">work.</span></GlitchHeading>
         <p>Identity, image-making, motion, and digital experiences—each built around a clear idea and a point of view.</p>
       </div>
       <p className="work-introduction">

@@ -135,14 +135,14 @@ function ProjectCard({ project }: { project: Project }) {
         hidden={!detailsOpen}
       >
         <p className="project-case-study-category">{project.category}</p>
-        <h4>Project details</h4>
+        <h4>Details</h4>
         <p>{project.detail}</p>
         {approach && (
           <section className="project-approach-inline" aria-label="Design approach">
             <h4>{approach.title}</h4>
             <p>{approach.introduction}</p>
             <p>{approach.approach}</p>
-            <h5>Design principles</h5>
+            <h5>Principles</h5>
             <ul>
               {approach.principles.map((principle) => (
                 <li key={principle.title}>
@@ -155,7 +155,7 @@ function ProjectCard({ project }: { project: Project }) {
         )}
         {project.gallery && (
           <div className="project-detail-gallery">
-            <h4 className="project-detail-gallery-heading">Selected images and motion</h4>
+            <h4 className="project-detail-gallery-heading">Gallery</h4>
             {project.gallery.map((media, index) => (
               <figure className="project-detail-gallery-item" key={`${media.src}-${index}`}>
                 {media.type === 'image' ? (

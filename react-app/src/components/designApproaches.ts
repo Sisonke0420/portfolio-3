@@ -20,7 +20,7 @@ export const designApproaches: DesignApproach[] = [
   {
     slug: 'grid-as-language',
     project: findProject('modular-identity'),
-    title: 'The grid: structure with a personality.',
+    title: 'A grid with character.',
     introduction: 'A modular identity can have structure without looking like it was assembled by spreadsheet. This study makes the grid an active part of the visual language.',
     approach: 'A simple unit provides the foundation. Scale, repetition, and cropping create a family of compositions that hang together while still letting each application do its own thing.',
     principles: [
@@ -37,7 +37,7 @@ export const designApproaches: DesignApproach[] = [
   {
     slug: 'bold-editorial-signal',
     project: findProject('public-space-signal'),
-    title: 'A clear signal, no megaphone required.',
+    title: 'A clear signal.',
     introduction: 'A public-space message has to make sense at a glance. This study looks at the moment a person encounters a sign, using the image itself to create a direct point of contact.',
     approach: 'Keep the frame focused on the encounter. The sign gives the image its subject, while the person and surrounding space add context without competing with the message.',
     principles: [
@@ -54,7 +54,7 @@ export const designApproaches: DesignApproach[] = [
   {
     slug: 'image-in-motion',
     project: findProject('geometric-motion-studies'),
-    title: 'A visual system, in motion.',
+    title: 'Visuals in motion.',
     introduction: 'A visual idea should hold together as it moves between formats. These studies test a consistent graphic language across portrait, square, and story-sized compositions.',
     approach: 'A clear grid and repeated visual cues create continuity. Cropping, scale, and pacing can then change from frame to frame without losing the thread.',
     principles: [

@@ -14,7 +14,7 @@ function AboutPage() {
       ]} /></p>
       <div className="about-layout">
         <div>
-          <GlitchHeading as="h2" className="page-title">Curious by nature.<br /><span className="serif-word">Fussy about details.</span></GlitchHeading>
+          <GlitchHeading as="h2" className="page-title">Curious.<br /><span className="serif-word">Detail-focused.</span></GlitchHeading>
           <p className="large-copy">
             I’m Sisonke Miya, a graphic designer and developer based in
             Johannesburg. I create distinctive visual identities and editorial
@@ -57,7 +57,7 @@ function AboutPage() {
       </div>
       <section className="about-tools" aria-labelledby="tools-heading">
         <p className="eyebrow"><span className="eyebrow-line" /> Tools in practice</p>
-        <GlitchHeading as="h2" id="tools-heading">A considered toolkit<br /><span className="serif-word">for visual and digital work.</span></GlitchHeading>
+        <GlitchHeading as="h2" id="tools-heading">My toolkit.</GlitchHeading>
         <ul className="tool-list">
           <li><span>Affinity</span><span>Layout and graphic design</span></li>
           <li><span>Figma</span><span>Interface design and prototyping</span></li>

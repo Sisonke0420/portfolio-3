@@ -72,9 +72,8 @@ function HomePage() {
         <div className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-line" /> Designer &amp; developer</p>
           <GlitchHeading as="h1">
-            Thoughtful<br />
-            design for a<br />
-            <span className="accent-word">changing</span> world<span className="accent-period">.</span>
+            Design with<br />
+            <span className="accent-word">intent</span><span className="accent-period">.</span>
           </GlitchHeading>
           <p className="hero-description">
             I create visual identities and editorial design, then bring that
@@ -139,7 +138,7 @@ function HomePage() {
       <section className="home-practice page-shell">
         <div className="home-practice-heading">
           <p className="eyebrow"><span className="eyebrow-line" /> A clear process, from idea to execution</p>
-          <GlitchHeading as="h2">from the first sketch<br /><span className="serif-word">to the last tiny detail.</span></GlitchHeading>
+          <GlitchHeading as="h2">From idea<br /><span className="serif-word">to detail.</span></GlitchHeading>
           <p>
             I take a brief from research and concept through design,
             production, and implementation—keeping each discipline in service
@@ -149,7 +148,7 @@ function HomePage() {
         <div className="home-practice-grid">
           <article>
             <p className="discipline-number">01 / ASK THE USEFUL QUESTIONS</p>
-            <h3>Work out what actually matters.</h3>
+            <h3>Find the real need.</h3>
             <p>
               Who is it for, and what should it help them do? A useful brief
               gives every design and development decision a clearer purpose.
@@ -157,7 +156,7 @@ function HomePage() {
           </article>
           <article>
             <p className="discipline-number">02 / GIVE IT A POINT OF VIEW</p>
-            <h3>Make the identity recognisable.</h3>
+            <h3>Build a clear identity.</h3>
             <p>
               Typography, imagery, and colour create a recognisable system
               that feels consistent across touchpoints without losing its personality.
@@ -165,7 +164,7 @@ function HomePage() {
           </article>
           <article>
             <p className="discipline-number">03 / MAKE IT WORK IN REAL LIFE</p>
-            <h3>Build the thing people actually use.</h3>
+            <h3>Make it work everywhere.</h3>
             <p>
               Accessible, responsive implementation helps the experience work
               across devices—with fewer surprises and no menu-related drama.
@@ -176,7 +175,7 @@ function HomePage() {
       <section className="home-belief">
         <div className="page-shell home-belief-inner">
           <p className="eyebrow"><span className="eyebrow-line" /> Distinctive by design. Useful by default.</p>
-          <GlitchHeading as="h2">Make it memorable.<br /><span className="serif-word">Make it make sense.</span></GlitchHeading>
+          <GlitchHeading as="h2">Good design.<br /><span className="serif-word">Clear purpose.</span></GlitchHeading>
           <div className="home-belief-copy">
             <p>
               Design should do more than look good in a screenshot. It should
@@ -196,7 +195,7 @@ function HomePage() {
         <p className="eyebrow"><span className="eyebrow-line" /> A tiny creative detour</p>
         <div className="brief-playground-content">
           <div className="brief-builder-intro">
-            <GlitchHeading as="h2" id="brief-playground-heading">A brief, but make it<br /><span className="serif-word">a little more you.</span></GlitchHeading>
+            <GlitchHeading as="h2" id="brief-playground-heading">Build a<br /><span className="serif-word">better brief.</span></GlitchHeading>
             <p className="brief-prompt">Pick a project, set the mood, add one unreasonable constraint. Suddenly, that’s a brief.</p>
             <p className="brief-counter"><span>01</span> Pick your ingredients <span>02</span> Get a direction <span>03</span> Pretend it was the plan all along</p>
           </div>

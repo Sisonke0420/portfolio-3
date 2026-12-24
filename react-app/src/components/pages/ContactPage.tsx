@@ -103,7 +103,7 @@ function ContactPage() {
       <p className="eyebrow"><span className="eyebrow-line" /> <GlitchSlogan messages={['Hello, interesting person', 'Well hello, good idea', 'A project is plotting something']} /></p>
       <div className="contact-content">
         <div className="contact-main">
-          <GlitchHeading as="h2" className="page-title">Have a good idea?<br /><span className="serif-word">Let’s give it a go.</span></GlitchHeading>
+          <GlitchHeading as="h2" className="page-title">Let’s build<br /><span className="serif-word">something good.</span></GlitchHeading>
           <p className="large-copy">For visual identity, editorial design, web and mobile, audio, moving image, or application systems, tell me what you’re making and what a good result would look like.</p>
           <p className="contact-aside">A rough brief is welcome. So is an early draft—no need to dress it up.</p>
           <div className="contact-email-actions">
