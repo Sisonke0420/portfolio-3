@@ -50,27 +50,27 @@ function App() {
         >
           <div className="splash-content">
             <div className="splash-topline">
-              <p className="splash-kicker">A small pause before the pixels</p>
+              <p className="splash-kicker">Graphic designer &amp; developer</p>
               <span className="splash-index" aria-hidden="true">01 / 04</span>
             </div>
             <div className="splash-brand-row">
               <span
                 className="splash-wordmark"
-                data-text="{seriously.creative}"
-                aria-label="{seriously.creative}"
+                data-text="Sisonke Miya"
+                aria-label="Sisonke Miya"
               >
-                <ScrambleDecode text="{seriously.creative}" />
+                <ScrambleDecode text="Sisonke Miya" />
               </span>
               <div className="splash-cube-lockup">
                 <RubiksCube />
                 <span className="splash-cube-signature" aria-hidden="true">
-                  <ScrambleDecode text="{seriously.creative}" />
+                  <ScrambleDecode text="Sisonke Miya" />
                 </span>
               </div>
             </div>
             <div className="splash-progress"><span /></div>
             <div className="splash-footer">
-              <p className="splash-caption">Good ideas. Fewer unnecessary things.</p>
+              <p className="splash-caption">Design with intent. Built to work.</p>
               <span className="splash-location">Johannesburg · South Africa</span>
             </div>
           </div>
